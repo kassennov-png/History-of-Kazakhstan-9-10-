@@ -39,13 +39,15 @@ footer{text-align:center;color:var(--muted);padding:28px}
 <h3>В бөлімі. Тарихи эссе – 25 балл</h3><table><tr><th>Бағалау міндеті</th><th>Дағды</th><th>Баллы</th></tr><tr><td>БМ 1</td><td>Білу және түсіну: дәл әрі орынды тарихи білім мен фактілер</td><td>10</td></tr><tr><td>БМ 2</td><td>Талдау: себеп-салдар, салыстыру, байланыс, аргументтің жүйелілігі</td><td>15</td></tr><tr><td></td></tr><tr><td colspan="2"><b>Барлығы</b></td><td><b>25</b></td></tr></table><p class="note">Эссе тақырыптарының үш нұсқасынан біреуін таңдап жауап беру. Тапсырмадағы етістікке (түсіндіріңіз, бағалаңыз, салыстырыңыз, талдаңыз, дәлелдеңіз) назар аударыңыз.</p>
 <h3>PEEL арқылы абзацты тексеру</h3><table><tr><th>PEEL элементі</th><th>Өзіндік тексеру</th></tr><tr><td>P — Point</td><td>Абзацта бір анық аргумент/пікір бар ма?</td></tr><tr><td>E — Evidence</td><td>Нақты тарихи факт, дата, оқиға, тұлға немесе дерек келтірдім бе?</td></tr><tr><td>E — Explain</td><td>Фактіні жай атап қоймай, оның мәні мен аргументке қатысын түсіндірдім бе?</td></tr><tr><td>L — Link</td><td>Абзацты эссе сұрағына немесе тезиске байланыстырдым ба?</td></tr></table><h3>Эссені тексеру критерийлері</h3><table><tr><th>Критерий</th><th>Тексеру сұрағы</th></tr><tr><td>Тезис/позиция</td><td>Мен сұраққа нақты жауап беретін позиция білдірдім бе?</td></tr><tr><td>Тарихи білім</td><td>Мерзім, тұлға, оқиға және нақты фактілер қолданылды ма?</td></tr><tr><td>Аргумент</td><td>Әр пікір дәлелмен бекітілді ме?</td></tr><tr><td>Талдау</td><td>Себеп-салдар, байланыс немесе салыстыру көрсетілді ме?</td></tr><tr><td>Бағалау</td><td>Оқиғаның маңызы, шектеуі немесе қарсы көзқарасы бағаланды ма?</td></tr><tr><td>Қорытынды</td><td>Тезиске оралып, ой түйін және ұсыныс берілді ме?</td></tr><tr><td>Құрылым</td><td>Кіріспе, негізгі бөлім, қорытынды логикалық байланысқан ба?</td></tr></table></section>
 <section id="practice"><h2>Эссе жазуға арналған жұмыс алаңы</h2><p>Төмендегі өріске эссе жоспарын немесе мәтінін жазып, браузеріңізде сақтауға болады (осы құрылғы мен браузерде).</p><textarea id="essaybox" placeholder="Тақырып, тезис, аргументтер, фактілер, қарсы пікір, қорытынды…"></textarea><div class="controls"><button class="btn" onclick="saveEssay()">Сақтау</button><button class="btn secondary" onclick="downloadEssay()">TXT ретінде жүктеу</button><button class="btn secondary" onclick="clearEssay()">Өрісті тазалау</button><span id="status"></span></div></section><div class="card" style="margin-top: 15px;">
- <div class="card" style="margin-top: 15px;">
-  <h3>🤖 AI Эссе тексеруші (25 балдық жүйе)</h3>
+<div class="card" style="margin-top: 15px;">
+  <h3>🤖 Сайт ішіндегі AI Эссе тексеруші (25 балдық жүйе)</h3>
   <p style="font-size: 14px; color: #555; margin-bottom: 10px;">
-    Батырманы басқанда эссеңіз 25 балдық бағалау критерийлерімен бірге буферге көшіріліп, Gemini AI ашылады. Ашылған терезеге мәтінді қойып (<b>Ctrl+V</b> немесе телефонда <b>«Қою / Вставить»</b>), жіберіңіз.
+    Эссеңізді жоғарыдағы өріске жазып, батырманы басыңыз — жүйе құрылымды (PEEL), тарихи фактілерді және қарсы пікірді лезде бағалайды.
   </p>
-  <button type="button" onclick="checkWithFreeAI()">✨ AI арқылы тексеру (Тегін)</button>
+  <button type="button" onclick="analyzeEssayInsideSite()">✨ Эссені тексеру</button>
+  <div id="siteAiResult" style="display: none; margin-top: 15px; padding: 15px; border-radius: 8px; background: #f8fafc; border-left: 4px solid #2563eb; line-height: 1.6;"></div>
 </div>
+
 
 
   
@@ -53,34 +55,77 @@ footer{text-align:center;color:var(--muted);padding:28px}
 
  
 </section>
-<section><h2>Бейнематериалдарды іздеу</h2><p>Тақырыпқа арналған видеоларды YouTube іздеу нәтижелерінен таңдаңыз; сабақта қолданар алдында мазмұны мен тарихи дәлдігін тексеріңіз.</p><div class="links"><a target="_blank" href="https://www.youtube.com/results?search_query=Қазақстан+тарихы+9+сынып+ХХ+ғасыр+бірінші+жартысы">9-сынып видеолары</a><a target="_blank" href="https://www.youtube.com/results?search_query=Қазақстан+тарихы+10+сынып+ХХ+ғасыр+екінші+жартысы">10-сынып видеолары</a><a target="_blank" href="https://www.youtube.com/results?search_query=Қазақстан+тарихы+тәуелсіздік+деректі+фильм">Тәуелсіздік деректі фильмдері</a></div></section>
-</main><footer>QAZAQSTAN HISTORY • Оқу және тарихи ойлау платформасы</footer>
-<script>function checkWithFreeAI() {
-  const essayText = document.getElementById('essaybox').value.trim();
-  if (!essayText) {
+<section>function analyzeEssayInsideSite() {
+  const text = document.getElementById('essaybox').value.trim();
+  const resBox = document.getElementById('siteAiResult');
+
+  if (!text) {
     alert("Алдымен жоғарыдағы өріске эссе мәтінін жазыңыз!");
     return;
   }
 
-  const prompt = `Сен Қазақстан тарихы пәнінің сарапшы мұғалімісің. Төмендегі 9-10 сынып оқушысының тарихи эссесін платформаның 25 балдық бағалау жүйесі бойынша тексер:
+  // 1. Сөз саны мен абзацтарды есептеу
+  const words = text.split(/\s+/).filter(w => w.length > 0);
+  const wordCount = words.length;
+  const paragraphs = text.split(/\n+/).filter(p => p.trim().length > 15);
 
-1. БМ 1 (Білу және түсіну - 10 балл): Тарихи мерзімдер, тұлғалар, оқиғалар мен фактілердің дәлдігі.
-2. БМ 2 (Талдау - 15 балл): Себеп-салдарлық байланыс, PEEL құрылымы (Пікір, Дәлел, Түсіндіру, Байланыстыру), қарсы пікір ("Алайда...") және нақты қорытынды.
+  // 2. БМ 1: Тарихи фактілер, даталар, тұлғалар (10 балл)
+  const years = text.match(/\b(1[0-9]{3}|20[0-2][0-9])\b/g) || [];
+  const centuries = text.match(/\b([IVX]+|ХХ|ХІХ|ХVІІІ|19|20)\s*ғасыр/gi) || [];
+  const properNouns = text.match(/\b[А-ЯӘІҢҒҮҰҚӨҺ][а-яәіңғүұқөһ]{3,}\b/g) || [];
+  
+  let bm1 = 2;
+  if (years.length >= 2) bm1 += 4;
+  else if (years.length === 1 || centuries.length >= 1) bm1 += 2;
+  if (properNouns.length >= 8) bm1 += 2;
+  if (wordCount >= 120) bm1 += 2;
+  if (bm1 > 10) bm1 = 10;
 
-Жауапты қазақ тілінде мына құрылыммен бер:
-- Жалпы ұпай: X / 25 (БМ1: X/10, БМ2: X/15)
-- Күшті жақтары:
-- Жақсартуға арналған нақты ұсыныстар:
+  // 3. БМ 2: PEEL құрылымы, талдау, қарсы пікір және қорытынды (15 балл)
+  const hasThesis = /(менің ойымша|пікірімше|басты себеп|негізгі фактор|дәлелдеуге болады)/i.test(text);
+  const hasPoint = /(біріншіден|екіншіден|тағы бір|сонымен қатар)/i.test(text);
+  const hasExplain = /(себебі|өйткені|нәтижесінде|салдарынан|ықпал етті|мүмкіндік берді|әкелді)/i.test(text);
+  const hasCounter = /(алайда|дегенмен|соған қарамастан|кейбір зерттеушілер|басқа көзқарас)/i.test(text);
+  const hasConclusion = /(қорыта айтқанда|қорытындылай келе|түйіндей келе|осылайша)/i.test(text);
 
-Оқушының эссесі:
-"""${essayText}"""`;
+  let bm2 = 2;
+  if (hasThesis) bm2 += 2;
+  if (hasPoint) bm2 += 2;
+  if (hasExplain) bm2 += 3;
+  if (hasCounter) bm2 += 3;
+  if (hasConclusion) bm2 += 2;
+  if (paragraphs.length >= 4) bm2 += 1;
+  if (bm2 > 15) bm2 = 15;
 
-  navigator.clipboard.writeText(prompt).then(() => {
-    alert("✅ Эссе мен бағалау критерийлері көшірілді! Қазір ашылатын Gemini терезесіне қойып (Ctrl+V / Вставить), жіберіңіз.");
-    window.open("https://google.com", "_blank");
-  }).catch(() => {
-    alert("Мәтінді көшіру мүмкін болмады. Эссені қолмен көшіріп алыңыз.");
-    window.open("https://google.com", "_blank");
+  const total = bm1 + bm2;
+
+  // Ұсыныстар қалыптастыру
+  let tips = [];
+  if (wordCount < 120) tips.push(`• <b>Көлемі аз (${wordCount} сөз):</b> Толыққанды эссе үшін кемінде 150–250 сөз жазу ұсынылады.`);
+  if (years.length === 0 && centuries.length === 0) tips.push(`• <b>Тарихи даталар жоқ (БМ 1):</b> Нақты жылдар мен кезеңдерді қосыңыз.`);
+  if (!hasThesis) tips.push(`• <b>Тезис әлсіз:</b> Кіріспеде өз ұстанымыңызды (<i>«Менің ойымша...»</i>) анық көрсетіңіз.`);
+  if (!hasExplain) tips.push(`• <b>Талдау жеткіліксіз (PEEL - E):</b> Фактіні жазып қана қоймай, оның салдарын (<i>«нәтижесінде...», «себебі...»</i>) түсіндіріңіз.`);
+  if (!hasCounter) tips.push(`• <b>Қарсы пікір жоқ (БМ 2):</b> Жоғары балл алу үшін <i>«Алайда...»</i> немесе <i>«Дегенмен...»</i> деп басталатын балама көзқарас қосыңыз.`);
+  if (!hasConclusion) tips.push(`• <b>Қорытынды:</b> Соңғы абзацты <i>«Қорыта айтқанда...»</i> сөзімен түйіндеңіз.`);
+
+  if (tips.length === 0) {
+    tips.push(`• 🎉 <b>Тамаша жұмыс!</b> Эссе құрылымы, тарихи дәлелдері мен қарсы пікірі талапқа толық сай.`);
+  }
+
+  resBox.innerHTML = `
+    <div style="font-size: 18px; font-weight: bold; color: #1e3a8a; margin-bottom: 8px;">
+      📊 Жалпы нәтиже: ${total} / 25 балл
+    </div>
+    <div style="margin-bottom: 10px;">
+      • <b>БМ 1 (Білу және түсіну):</b> ${bm1} / 10 балл <i>(Табылған даталар: ${years.length} дана, сөз саны: ${wordCount})</i><br>
+      • <b>БМ 2 (Талдау және PEEL құрылымы):</b> ${bm2} / 15 балл <i>(Абзац саны: ${paragraphs.length})</i>
+    </div>
+    <div style="font-weight: bold; margin-bottom: 4px;">💡 Жақсартуға арналған ұсыныстар:</div>
+    <div>${tips.join('<br>')}</div>
+  `;
+  resBox.style.display = 'block';
+}
+;
   });
 }
 
