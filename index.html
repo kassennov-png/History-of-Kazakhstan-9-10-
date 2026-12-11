@@ -39,61 +39,51 @@ footer{text-align:center;color:var(--muted);padding:28px}
 <h3>В бөлімі. Тарихи эссе – 25 балл</h3><table><tr><th>Бағалау міндеті</th><th>Дағды</th><th>Баллы</th></tr><tr><td>БМ 1</td><td>Білу және түсіну: дәл әрі орынды тарихи білім мен фактілер</td><td>10</td></tr><tr><td>БМ 2</td><td>Талдау: себеп-салдар, салыстыру, байланыс, аргументтің жүйелілігі</td><td>15</td></tr><tr><td></td></tr><tr><td colspan="2"><b>Барлығы</b></td><td><b>25</b></td></tr></table><p class="note">Эссе тақырыптарының үш нұсқасынан біреуін таңдап жауап беру. Тапсырмадағы етістікке (түсіндіріңіз, бағалаңыз, салыстырыңыз, талдаңыз, дәлелдеңіз) назар аударыңыз.</p>
 <h3>PEEL арқылы абзацты тексеру</h3><table><tr><th>PEEL элементі</th><th>Өзіндік тексеру</th></tr><tr><td>P — Point</td><td>Абзацта бір анық аргумент/пікір бар ма?</td></tr><tr><td>E — Evidence</td><td>Нақты тарихи факт, дата, оқиға, тұлға немесе дерек келтірдім бе?</td></tr><tr><td>E — Explain</td><td>Фактіні жай атап қоймай, оның мәні мен аргументке қатысын түсіндірдім бе?</td></tr><tr><td>L — Link</td><td>Абзацты эссе сұрағына немесе тезиске байланыстырдым ба?</td></tr></table><h3>Эссені тексеру критерийлері</h3><table><tr><th>Критерий</th><th>Тексеру сұрағы</th></tr><tr><td>Тезис/позиция</td><td>Мен сұраққа нақты жауап беретін позиция білдірдім бе?</td></tr><tr><td>Тарихи білім</td><td>Мерзім, тұлға, оқиға және нақты фактілер қолданылды ма?</td></tr><tr><td>Аргумент</td><td>Әр пікір дәлелмен бекітілді ме?</td></tr><tr><td>Талдау</td><td>Себеп-салдар, байланыс немесе салыстыру көрсетілді ме?</td></tr><tr><td>Бағалау</td><td>Оқиғаның маңызы, шектеуі немесе қарсы көзқарасы бағаланды ма?</td></tr><tr><td>Қорытынды</td><td>Тезиске оралып, ой түйін және ұсыныс берілді ме?</td></tr><tr><td>Құрылым</td><td>Кіріспе, негізгі бөлім, қорытынды логикалық байланысқан ба?</td></tr></table></section>
 <section id="practice"><h2>Эссе жазуға арналған жұмыс алаңы</h2><p>Төмендегі өріске эссе жоспарын немесе мәтінін жазып, браузеріңізде сақтауға болады (осы құрылғы мен браузерде).</p><textarea id="essaybox" placeholder="Тақырып, тезис, аргументтер, фактілер, қарсы пікір, қорытынды…"></textarea><div class="controls"><button class="btn" onclick="saveEssay()">Сақтау</button><button class="btn secondary" onclick="downloadEssay()">TXT ретінде жүктеу</button><button class="btn secondary" onclick="clearEssay()">Өрісті тазалау</button><span id="status"></span></div></section><div class="card" style="margin-top: 15px;">
+ <div class="card" style="margin-top: 15px;">
   <h3>🤖 AI Эссе тексеруші (25 балдық жүйе)</h3>
-  <div style="margin-bottom: 10px;">
-    <input type="password" id="apiKey" placeholder="Google Gemini API кілтін енгізіңіз..." style="width: 100%; max-width: 350px; padding: 8px; border-radius: 6px; border: 1px solid #ccc;">async function checkEssayWithAI() {
-  const essayText = document.getElementById('essaybox').value.trim();
-  const apiKey = document.getElementById('apiKey').value.trim();
-  const resultDiv = document.getElementById('aiResult');
-  const loadingDiv = document.getElementById('aiLoading');
-  const btn = document.getElementById('aiCheckBtn');
-
-  if (!essayText) {
-    alert("Алдымен эссе мәтінін жазыңыз!");
-    return;
-  }
-  if (!apiKey) {
-    alert("Тексеру үшін Gemini API кілтін енгізіңіз!");
-    return;
-  }
-
-  loadingDiv.style.display = 'block';
-  resultDiv.style.display = 'none';
-  btn.disabled = true;
-
-  const prompt = `Сен Қазақстан тарихы пәнінің сарапшы мұғалімісің. Төмендегі 9-10 сынып оқушысының эссесін 25 балдық жүйе бойынша тексер (БМ1: Білу және түсіну - 10 балл; БМ2: Талдау, PEEL құрылымы, қарсы пікір және қорытынды - 15 балл). Жауапты қазақ тілінде нақты ұпайлармен және ұсыныстармен бер:\n\nЭссе:\n"""${essayText}"""`;
-
-  try {
-    const response = await fetch(`https://googleapis.com{apiKey}`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        contents: [{ parts: [{ text: prompt }] }]
-      })
-    });
-
-    const data = await response.json();
-    if (data.error) throw new Error(data.error.message);
-
-    resultDiv.textContent = data.candidates[0].content.parts[0].text;
-    resultDiv.style.display = 'block';
-  } catch (error) {
-    alert("Қате орын алды: " + error.message);
-  } finally {
-    loadingDiv.style.display = 'none';
-    btn.disabled = false;
-  }
-}
-
-  </div>
-  <button type="button" onclick="checkEssayWithAI()" id="aiCheckBtn">✨ AI арқылы тексеру</button>
-  <div id="aiLoading" style="display: none; margin-top: 10px;">⏳ Эссе тексерілуде...</div>
-  <div id="aiResult" style="margin-top: 12px; white-space: pre-wrap;"></div>
+  <p style="font-size: 14px; color: #555; margin-bottom: 10px;">
+    Батырманы басқанда эссеңіз 25 балдық бағалау критерийлерімен бірге буферге көшіріліп, Gemini AI ашылады. Ашылған терезеге мәтінді қойып (<b>Ctrl+V</b> немесе телефонда <b>«Қою / Вставить»</b>), жіберіңіз.
+  </p>
+  <button type="button" onclick="checkWithFreeAI()">✨ AI арқылы тексеру (Тегін)</button>
 </div>
 
+
+  
+  
+
+ 
+</section>
 <section><h2>Бейнематериалдарды іздеу</h2><p>Тақырыпқа арналған видеоларды YouTube іздеу нәтижелерінен таңдаңыз; сабақта қолданар алдында мазмұны мен тарихи дәлдігін тексеріңіз.</p><div class="links"><a target="_blank" href="https://www.youtube.com/results?search_query=Қазақстан+тарихы+9+сынып+ХХ+ғасыр+бірінші+жартысы">9-сынып видеолары</a><a target="_blank" href="https://www.youtube.com/results?search_query=Қазақстан+тарихы+10+сынып+ХХ+ғасыр+екінші+жартысы">10-сынып видеолары</a><a target="_blank" href="https://www.youtube.com/results?search_query=Қазақстан+тарихы+тәуелсіздік+деректі+фильм">Тәуелсіздік деректі фильмдері</a></div></section>
 </main><footer>QAZAQSTAN HISTORY • Оқу және тарихи ойлау платформасы</footer>
-<script>
+<script>function checkWithFreeAI() {
+  const essayText = document.getElementById('essaybox').value.trim();
+  if (!essayText) {
+    alert("Алдымен жоғарыдағы өріске эссе мәтінін жазыңыз!");
+    return;
+  }
+
+  const prompt = `Сен Қазақстан тарихы пәнінің сарапшы мұғалімісің. Төмендегі 9-10 сынып оқушысының тарихи эссесін платформаның 25 балдық бағалау жүйесі бойынша тексер:
+
+1. БМ 1 (Білу және түсіну - 10 балл): Тарихи мерзімдер, тұлғалар, оқиғалар мен фактілердің дәлдігі.
+2. БМ 2 (Талдау - 15 балл): Себеп-салдарлық байланыс, PEEL құрылымы (Пікір, Дәлел, Түсіндіру, Байланыстыру), қарсы пікір ("Алайда...") және нақты қорытынды.
+
+Жауапты қазақ тілінде мына құрылыммен бер:
+- Жалпы ұпай: X / 25 (БМ1: X/10, БМ2: X/15)
+- Күшті жақтары:
+- Жақсартуға арналған нақты ұсыныстар:
+
+Оқушының эссесі:
+"""${essayText}"""`;
+
+  navigator.clipboard.writeText(prompt).then(() => {
+    alert("✅ Эссе мен бағалау критерийлері көшірілді! Қазір ашылатын Gemini терезесіне қойып (Ctrl+V / Вставить), жіберіңіз.");
+    window.open("https://google.com", "_blank");
+  }).catch(() => {
+    alert("Мәтінді көшіру мүмкін болмады. Эссені қолмен көшіріп алыңыз.");
+    window.open("https://google.com", "_blank");
+  });
+}
+
 const t9=[
 "А.Байтұрсынов: «Қазақ ұлтының өмір сүруінің өзі проблемаға айналды» деп не себепті санады?",
 "1916 жылғы ұлт-азаттық көтеріліс неліктен бүкілхалықтық сипат алды?",
