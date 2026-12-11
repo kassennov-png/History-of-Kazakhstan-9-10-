@@ -34,13 +34,13 @@
         .section.active { display: block; }
         @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
 
-        /* Карточкалар мен тақырыптар */
+        /* Карточкалар */
         .card { background: var(--card); border-radius: 12px; padding: 24px; margin-bottom: 20px; box-shadow: 0 2px 8px rgba(0,0,0,0.05); border: 1px solid var(--border); }
         h1 { font-size: 1.8rem; color: var(--primary-dark); margin-bottom: 12px; }
         h2 { font-size: 1.4rem; color: var(--primary); margin-bottom: 14px; border-bottom: 2px solid var(--border); padding-bottom: 8px; }
         h3 { font-size: 1.12rem; color: var(--primary-dark); margin: 14px 0 8px; }
         
-        /* Басты бет батырмалары */
+        /* Басты бет */
         .hero { background: linear-gradient(135deg, var(--primary), var(--primary-dark)); color: #fff; border-radius: 14px; padding: 36px; margin-bottom: 24px; }
         .hero h1 { color: #fff; }
         .hero p { color: #cbd5e1; max-width: 750px; margin-bottom: 20px; }
@@ -48,7 +48,7 @@
         .feature-box { background: #fff; padding: 20px; border-radius: 10px; border-left: 4px solid var(--accent); box-shadow: 0 2px 6px rgba(0,0,0,0.04); cursor: pointer; transition: 0.2s; }
         .feature-box:hover { transform: translateY(-3px); }
 
-        /* Тақырыптар аккордеоны */
+        /* Тақырыптар */
         .grade-tabs { display: flex; gap: 10px; margin-bottom: 20px; }
         .grade-btn { padding: 10px 20px; border: 2px solid var(--primary); background: #fff; color: var(--primary); border-radius: 8px; font-weight: 600; cursor: pointer; }
         .grade-btn.active { background: var(--primary); color: #fff; }
@@ -92,13 +92,13 @@
     <div class="nav-container">
         <div class="logo">🇰🇿 Қазақстан тарихы (9–10 сынып)</div>
         <nav>
-            <button class="nav-btn active" onclick="showSection('home', this)">Басты бет</button>
-            <button class="nav-btn" onclick="showSection('topics', this)">Тақырыптар</button>
-            <button class="nav-btn" onclick="showSection('sources', this)">Дереккөздер</button>
-            <button class="nav-btn" onclick="showSection('workshop', this)">Эссе шеберханасы</button>
-            <button class="nav-btn" onclick="showSection('grading', this)">Бағалау жүйесі</button>
-            <button class="nav-btn" onclick="showSection('essay-ai', this)">Эссе жазу алаңы</button>
-            <button class="nav-btn" onclick="showSection('videos', this)">Бейнероликтер</button>
+            <button class="nav-btn active" onclick="showSection('home', 0)">Басты бет</button>
+            <button class="nav-btn" onclick="showSection('topics', 1)">Тақырыптар</button>
+            <button class="nav-btn" onclick="showSection('sources', 2)">Дереккөздер</button>
+            <button class="nav-btn" onclick="showSection('workshop', 3)">Эссе шеберханасы</button>
+            <button class="nav-btn" onclick="showSection('grading', 4)">Бағалау жүйесі</button>
+            <button class="nav-btn" onclick="showSection('essay-ai', 5)">Эссе жазу алаңы</button>
+            <button class="nav-btn" onclick="showSection('videos', 6)">Бейнероликтер</button>
         </nav>
     </div>
 </header>
@@ -109,23 +109,23 @@
         <div class="hero">
             <h1>Қазақстан тарихы: ХХ ғасыр – бүгінгі күнге дейін</h1>
             <p>9 және 10-сынып оқушыларына арналған тақырыптық зерттеу сұрақтары, PEST талдау кестелері, дереккөздермен жұмыс және AI негізіндегі эссе тексеру платформасы.</p>
-            <button class="btn-primary" style="background: var(--accent);" onclick="showSection('topics', document.querySelectorAll('.nav-btn')[1])">Тақырыптарды бастау →</button>
+            <button class="btn-primary" style="background: var(--accent);" onclick="showSection('topics', 1)">Тақырыптарды бастау →</button>
         </div>
 
         <div class="grid-cards">
-            <div class="feature-box" onclick="showSection('topics', document.querySelectorAll('.nav-btn')[1])">
+            <div class="feature-box" onclick="showSection('topics', 1)">
                 <h3>📚 9–10 сынып тақырыптары</h3>
                 <p>1905–1945 жж. және 1946–бүгінгі күнге дейінгі басты оқиғалар, PEST кестесі және бейнесабақтар.</p>
             </div>
-            <div class="feature-box" onclick="showSection('sources', document.querySelectorAll('.nav-btn')[2])">
+            <div class="feature-box" onclick="showSection('sources', 2)">
                 <h3>🔍 Дереккөздерді талдау</h3>
                 <p>Тарихи деректің авторы, мақсаты, құндылығы мен шектеулерін бағалау алгоритмі.</p>
             </div>
-            <div class="feature-box" onclick="showSection('workshop', document.querySelectorAll('.nav-btn')[3])">
+            <div class="feature-box" onclick="showSection('workshop', 3)">
                 <h3>✍️ Эссе шеберханасы (PEEL)</h3>
                 <p>Аргументативті эссе құрылымы, PEEL әдісі және дайын шаблондар.</p>
             </div>
-            <div class="feature-box" onclick="showSection('essay-ai', document.querySelectorAll('.nav-btn')[5])">
+            <div class="feature-box" onclick="showSection('essay-ai', 5)">
                 <h3>🤖 AI Эссе тексеру (25 балл)</h3>
                 <p>БМ 1 (10 балл) және БМ 2 (15 балл) критерийлері бойынша автоматты бағалау және ұсыныстар.</p>
             </div>
@@ -156,3 +156,11 @@
                 <li><strong>Дерек нені дәлелдейді?</strong> Өз жауабыңызға нақты дәлел ретінде қолданыңыз.</li>
             </ul>
             <div class="formula-box">
+                Аргумент құрастыру формуласы: Пікір → Дәлел/факт → Түсіндіру → Сұраққа байланыс.
+            </div>
+
+            <h3>SWOT және PEST / STEP талдау құралдары</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>SWOT талдау</th>
