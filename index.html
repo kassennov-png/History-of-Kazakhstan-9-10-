@@ -1,861 +1,1641 @@
 <!DOCTYPE html>
 <html lang="kk">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Қазақстан тарихы (9–10 сыныптар) | Интерактивті білім платформасы</title>
-    <style>
-        :root {
-            --primary: #0f4c81;
-            --primary-dark: #093154;
-            --accent: #d97706;
-            --bg: #f3f6fa;
-            --card: #ffffff;
-            --text: #1e293b;
-            --muted: #64748b;
-            --border: #e2e8f0;
-            --success: #15803d;
-            --youtube: #dc2626;
-        }
-        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
-        body { background: var(--bg); color: var(--text); line-height: 1.6; }
-        
-        /* Навигация */
-        header { background: var(--primary); color: #fff; position: sticky; top: 0; z-index: 1000; box-shadow: 0 2px 10px rgba(0,0,0,0.15); }
-        .nav-container { max-width: 1200px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; padding: 12px 20px; }
-        .logo { font-size: 1.25rem; font-weight: 700; display: flex; align-items: center; gap: 8px; }
-        nav { display: flex; flex-wrap: wrap; gap: 6px; }
-        .nav-btn { background: transparent; border: none; color: #e2e8f0; padding: 8px 14px; border-radius: 6px; cursor: pointer; font-size: 0.92rem; font-weight: 500; transition: 0.2s; }
-        .nav-btn:hover, .nav-btn.active { background: rgba(255,255,255,0.18); color: #fff; }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Қазақстан тарихы (9–10 сыныптар) | Емтиханға дайындық платформасы</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-alt: #f1f5f9;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --primary: #1d4ed8;
+      --primary-hover: #1e40af;
+      --primary-soft: #dbeafe;
+      --accent: #0f766e;
+      --accent-soft: #ccfbf1;
+      --border: #e2e8f0;
+      --success: #15803d;
+      --success-soft: #dcfce7;
+      --warning: #b45309;
+      --danger: #dc2626;
+      --shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+      --radius: 12px;
+    }
 
-        /* Контейнер */
-        main { max-width: 1150px; margin: 25px auto; padding: 0 20px 50px; }
-        .section { display: none; animation: fadeIn 0.3s ease; }
-        .section.active { display: block; }
-        @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+    [data-theme="dark"] {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-alt: #1e293b;
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --primary: #3b82f6;
+      --primary-hover: #60a5fa;
+      --primary-soft: #1e3a8a;
+      --accent: #14b8a6;
+      --accent-soft: #134e4a;
+      --border: #334155;
+      --success: #22c55e;
+      --success-soft: #14532d;
+      --warning: #f59e0b;
+      --danger: #ef4444;
+      --shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+    }
 
-        /* Карточкалар */
-        .card { background: var(--card); border-radius: 12px; padding: 24px; margin-bottom: 20px; box-shadow: 0 2px 8px rgba(0,0,0,0.05); border: 1px solid var(--border); }
-        h1 { font-size: 1.8rem; color: var(--primary-dark); margin-bottom: 12px; }
-        h2 { font-size: 1.4rem; color: var(--primary); margin-bottom: 14px; border-bottom: 2px solid var(--border); padding-bottom: 8px; }
-        h3 { font-size: 1.12rem; color: var(--primary-dark); margin: 14px 0 8px; }
-        
-        /* Басты бет */
-        .hero { background: linear-gradient(135deg, var(--primary), var(--primary-dark)); color: #fff; border-radius: 14px; padding: 36px; margin-bottom: 24px; }
-        .hero h1 { color: #fff; }
-        .hero p { color: #cbd5e1; max-width: 750px; margin-bottom: 20px; }
-        .grid-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
-        .feature-box { background: #fff; padding: 20px; border-radius: 10px; border-left: 4px solid var(--accent); box-shadow: 0 2px 6px rgba(0,0,0,0.04); cursor: pointer; transition: 0.2s; }
-        .feature-box:hover { transform: translateY(-3px); }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
-        /* Тақырыптар */
-        .grade-tabs { display: flex; gap: 10px; margin-bottom: 20px; }
-        .grade-btn { padding: 10px 20px; border: 2px solid var(--primary); background: #fff; color: var(--primary); border-radius: 8px; font-weight: 600; cursor: pointer; }
-        .grade-btn.active { background: var(--primary); color: #fff; }
+    html {
+      scroll-behavior: smooth;
+    }
 
-        .topic-item { border: 1px solid var(--border); border-radius: 10px; margin-bottom: 14px; overflow: hidden; background: #fff; }
-        .topic-header { padding: 16px 20px; background: #f8fafc; cursor: pointer; display: flex; justify-content: space-between; align-items: center; font-weight: 600; color: var(--primary-dark); }
-        .topic-header:hover { background: #eef2f6; }
-        .topic-body { display: none; padding: 20px; border-top: 1px solid var(--border); }
-        .topic-body.open { display: block; }
-        .q-list { margin: 10px 0 18px 20px; }
-        .q-list li { margin-bottom: 6px; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      transition: background 0.2s, color 0.2s;
+    }
 
-        /* Кестелер */
-        table { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 0.95rem; }
-        th, td { border: 1px solid var(--border); padding: 12px; text-align: left; vertical-align: top; }
-        th { background: #f1f5f9; color: var(--primary-dark); font-weight: 600; }
-        .pest-badge { display: inline-block; padding: 3px 8px; border-radius: 4px; font-weight: 700; color: #fff; font-size: 0.85rem; }
-        .p-bg { background: #2563eb; }
-        .e-bg { background: #059669; }
-        .s-bg { background: #d97706; }
-        .t-bg { background: #7c3aed; }
+    /* Навигация */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+    }
 
-        .yt-btn { display: inline-flex; align-items: center; gap: 8px; background: var(--youtube); color: #fff; text-decoration: none; padding: 10px 18px; border-radius: 8px; font-weight: 600; margin-top: 10px; transition: 0.2s; }
-        .yt-btn:hover { background: #b91c1c; }
+    .nav-container {
+      max-width: 1260px;
+      margin: 0 auto;
+      padding: 0.75rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
 
-        /* Эссе алаңы */
-        select, textarea, input[type="text"] { width: 100%; padding: 12px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 1rem; margin-top: 6px; margin-bottom: 14px; }
-        textarea { min-height: 240px; resize: vertical; line-height: 1.6; }
-        .btn-primary { background: var(--primary); color: #fff; border: none; padding: 12px 24px; border-radius: 8px; font-size: 1rem; font-weight: 600; cursor: pointer; }
-        .btn-primary:hover { background: var(--primary-dark); }
-        
-        .ai-result { background: #f8fafc; border: 2px solid var(--primary); border-radius: 10px; padding: 20px; margin-top: 20px; display: none; }
-        .score-box { display: flex; gap: 16px; flex-wrap: wrap; margin: 14px 0; }
-        .score-pill { background: #fff; border: 1px solid var(--border); padding: 12px 18px; border-radius: 8px; font-weight: 700; }
-        .formula-box { background: #eff6ff; border-left: 4px solid #2563eb; padding: 14px; border-radius: 6px; margin: 12px 0; font-weight: 500; }
-        .sample-box { background: #f0fdf4; border-left: 4px solid #16a34a; padding: 16px; border-radius: 8px; margin: 12px 0; }
-    </style>
+    .brand {
+      font-weight: 800;
+      font-size: 1.05rem;
+      color: var(--primary);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      white-space: nowrap;
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.35rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text);
+      font-size: 0.88rem;
+      font-weight: 600;
+      padding: 0.45rem 0.75rem;
+      border-radius: 8px;
+      transition: background 0.15s, color 0.15s;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .icon-btn {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 0.45rem 0.7rem;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .menu-toggle {
+      display: none;
+    }
+
+    /* Негізгі контейнер */
+    main {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 1.5rem 1.25rem 4rem;
+    }
+
+    section.page-section {
+      padding-top: 1.5rem;
+      margin-bottom: 3.5rem;
+      scroll-margin-top: 75px;
+    }
+
+    .section-header {
+      margin-bottom: 1.25rem;
+      border-left: 4px solid var(--primary);
+      padding-left: 0.9rem;
+    }
+
+    .section-header h2 {
+      font-size: 1.55rem;
+      line-height: 1.3;
+    }
+
+    .section-header p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      margin-top: 0.25rem;
+    }
+
+    /* Басты бет (Hero & Cards) */
+    .hero {
+      background: linear-gradient(135deg, #1e3a8a 0%, #0f766e 100%);
+      color: #ffffff;
+      border-radius: 16px;
+      padding: 2.25rem 2rem;
+      box-shadow: var(--shadow);
+      margin-bottom: 1.5rem;
+    }
+
+    .hero h1 {
+      font-size: 1.85rem;
+      margin-bottom: 0.6rem;
+    }
+
+    .hero p {
+      max-width: 760px;
+      opacity: 0.95;
+      margin-bottom: 1.25rem;
+    }
+
+    .hero-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-bottom: 1.4rem;
+    }
+
+    .badge {
+      background: rgba(255, 255, 255, 0.16);
+      padding: 0.35rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      padding: 0.6rem 1.1rem;
+      border-radius: 9px;
+      border: 1px solid transparent;
+      font-weight: 600;
+      font-size: 0.92rem;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.15s;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
+
+    .btn-light {
+      background: #ffffff;
+      color: #1e3a8a;
+    }
+
+    .btn-outline {
+      background: var(--surface);
+      border-color: var(--border);
+      color: var(--text);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .btn-success {
+      background: var(--success);
+      color: #ffffff;
+    }
+
+    /* Прогресс тақтасы */
+    .progress-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.15rem 1.35rem;
+      margin-bottom: 1.5rem;
+      box-shadow: var(--shadow);
+    }
+
+    .progress-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 0.6rem;
+      font-weight: 600;
+    }
+
+    .progress-bar-bg {
+      width: 100%;
+      height: 10px;
+      background: var(--surface-alt);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--primary), var(--accent));
+      transition: width 0.3s ease;
+    }
+
+    /* Навигациялық карточкалар торы */
+    .grid-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.25rem;
+      box-shadow: var(--shadow);
+    }
+
+    .card h3 {
+      font-size: 1.08rem;
+      margin-bottom: 0.45rem;
+    }
+
+    .card p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-bottom: 0.9rem;
+    }
+
+    /* Тақырыптар (9 және 10 сынып) */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+    }
+
+    .filter-bar input,
+    .filter-bar select {
+      padding: 0.6rem 0.9rem;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.92rem;
+    }
+
+    .filter-bar input {
+      flex: 1;
+      min-width: 240px;
+    }
+
+    .topic-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      margin-bottom: 0.85rem;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+
+    .topic-item.completed {
+      border-left: 5px solid var(--success);
+    }
+
+    .topic-header {
+      padding: 1rem 1.2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      cursor: pointer;
+      background: var(--surface);
+    }
+
+    .topic-header:hover {
+      background: var(--surface-alt);
+    }
+
+    .topic-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      flex-wrap: wrap;
+    }
+
+    .topic-num {
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 0.82rem;
+      padding: 0.2rem 0.55rem;
+      border-radius: 6px;
+    }
+
+    .topic-body {
+      display: none;
+      padding: 1.25rem;
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+    }
+
+    .topic-item.open .topic-body {
+      display: block;
+    }
+
+    .research-box {
+      background: var(--primary-soft);
+      padding: 0.85rem 1rem;
+      border-radius: 9px;
+      margin-bottom: 1rem;
+      font-size: 0.94rem;
+    }
+
+    .facts-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-bottom: 1rem;
+    }
+
+    .fact-chip {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      padding: 0.28rem 0.65rem;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+
+    /* Кестелер */
+    .table-wrap {
+      overflow-x: auto;
+      margin: 0.9rem 0;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+
+    th, td {
+      border: 1px solid var(--border);
+      padding: 0.65rem 0.8rem;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      background: var(--surface-alt);
+      font-weight: 700;
+    }
+
+    /* Блиц-тест */
+    .quiz-box {
+      background: var(--surface-alt);
+      border-radius: 10px;
+      padding: 1rem;
+      margin-top: 1rem;
+    }
+
+    .quiz-q {
+      margin-bottom: 0.85rem;
+    }
+
+    .quiz-options {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-top: 0.4rem;
+    }
+
+    .quiz-opt {
+      padding: 0.4rem 0.75rem;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+      font-size: 0.86rem;
+    }
+
+    .quiz-opt.correct {
+      background: var(--success-soft);
+      border-color: var(--success);
+      color: var(--success);
+      font-weight: 700;
+    }
+
+    .quiz-opt.wrong {
+      background: #fee2e2;
+      border-color: var(--danger);
+      color: var(--danger);
+    }
+
+    .topic-footer-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-top: 1.1rem;
+      padding-top: 0.9rem;
+      border-top: 1px dashed var(--border);
+    }
+
+    /* Дереккөз тренажері */
+    .source-excerpt {
+      background: var(--surface-alt);
+      border-left: 4px solid var(--accent);
+      padding: 1rem 1.15rem;
+      border-radius: 8px;
+      margin: 1rem 0;
+      font-style: italic;
+    }
+
+    textarea, input[type="text"] {
+      width: 100%;
+      padding: 0.75rem;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.94rem;
+      margin-top: 0.4rem;
+    }
+
+    .model-answer {
+      display: none;
+      margin-top: 0.8rem;
+      padding: 0.9rem;
+      border-radius: 8px;
+      background: var(--success-soft);
+      border: 1px solid var(--success);
+      font-size: 0.9rem;
+    }
+
+    /* Балл калькуляторы */
+    .calc-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+
+    .calc-result {
+      background: var(--primary-soft);
+      padding: 1rem;
+      border-radius: 10px;
+      font-weight: 700;
+      margin-top: 1rem;
+    }
+
+    /* Эссе шеберханасы және алаңы */
+    .essay-status-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      background: var(--surface-alt);
+      padding: 0.75rem 1rem;
+      border-radius: 9px;
+      margin: 0.85rem 0;
+    }
+
+    .checklist-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 0.5rem;
+      margin: 0.9rem 0;
+    }
+
+    .checklist-grid label {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.5rem;
+      font-size: 0.88rem;
+      background: var(--surface-alt);
+      padding: 0.55rem 0.75rem;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .ai-result-box {
+      margin-top: 1.15rem;
+      padding: 1.15rem;
+      border-radius: 10px;
+      border: 1px solid var(--primary);
+      background: var(--surface-alt);
+    }
+
+    /* 1 беттік PDF конспект модалды терезесі */
+    #print-sheet-container {
+      display: none;
+    }
+
+    @media print {
+      body * {
+        visibility: hidden;
+      }
+      #print-sheet-container,
+      #print-sheet-container * {
+        visibility: visible;
+      }
+      #print-sheet-container {
+        display: block !important;
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        background: #ffffff;
+        color: #000000;
+        padding: 12mm;
+        font-size: 11pt;
+      }
+      .no-print {
+        display: none !important;
+      }
+    }
+
+    @media (max-width: 900px) {
+      .menu-toggle {
+        display: inline-flex;
+      }
+      .nav-links {
+        display: none;
+        flex-direction: column;
+        align-items: stretch;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: var(--surface);
+        border-bottom: 1px solid var(--border);
+        padding: 0.75rem 1.25rem;
+      }
+      .nav-links.show {
+        display: flex;
+      }
+    }
+  </style>
 </head>
 <body>
 
-<header>
+  <!-- ЖОҒАРҒЫ НАВИГАЦИЯ -->
+  <header>
     <div class="nav-container">
-        <div class="logo">🇰🇿 Қазақстан тарихы (9–10 сынып)</div>
-        <nav>
-            <button class="nav-btn active" onclick="showSection('home', 0)">Басты бет</button>
-            <button class="nav-btn" onclick="showSection('topics', 1)">Тақырыптар</button>
-            <button class="nav-btn" onclick="showSection('sources', 2)">Дереккөздер</button>
-            <button class="nav-btn" onclick="showSection('workshop', 3)">Эссе шеберханасы</button>
-            <button class="nav-btn" onclick="showSection('grading', 4)">Бағалау жүйесі</button>
-            <button class="nav-btn" onclick="showSection('essay-ai', 5)">Эссе жазу алаңы</button>
-            <button class="nav-btn" onclick="showSection('videos', 6)">Бейнероликтер</button>
-        </nav>
+      <a href="#home" class="brand">🇰🇿 Қазақстан тарихы (9–10)</a>
+
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#home" class="active">Басты бет</a></li>
+        <li><a href="#grade-9">Қазақстан тарихы 9 сынып</a></li>
+        <li><a href="#grade-10">Қазақстан тарихы 10 сынып</a></li>
+        <li><a href="#sources-guide">Дереккөздермен жұмыс істеуде нұсқаулық</a></li>
+        <li><a href="#assessment">Сыртқы жиынтық бағалау жүйесі</a></li>
+        <li><a href="#essay-workshop">Эссе шеберханасы</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <button type="button" class="icon-btn" id="theme-toggle" title="Түнгі/Күндізгі режим">🌙</button>
+        <button type="button" class="icon-btn menu-toggle" id="menu-toggle">☰ Мәзір</button>
+      </div>
     </div>
-</header>
+  </header>
 
-<main>
+  <main>
     <!-- 1. БАСТЫ БЕТ -->
-    <section id="home" class="section active">
-        <div class="hero">
-            <h1>Қазақстан тарихы: ХХ ғасыр – бүгінгі күнге дейін</h1>
-            <p>9 және 10-сынып оқушыларына арналған тақырыптық зерттеу сұрақтары, PEST талдау кестелері, дереккөздермен жұмыс және AI негізіндегі эссе тексеру платформасы.</p>
-            <button class="btn-primary" style="background: var(--accent);" onclick="showSection('topics', 1)">Тақырыптарды бастау →</button>
+    <section id="home" class="page-section">
+      <div class="hero">
+        <h1>Қазақстан тарихы: ХХ ғасыр – бүгінгі күнге дейін</h1>
+        <p>9 және 10-сынып оқушыларына арналған сыртқы жиынтық бағалауға (70 балл) кешенді дайындық платформасы: тақырыптық PEST талдау, 1 беттік PDF конспектілер, дереккөз тренажері және PEEL эссе шеберханасы.</p>
+        <div class="hero-badges">
+          <span class="badge">📚 9-сынып (1905–1945 жж.)</span>
+          <span class="badge">🏛️ 10-сынып (1946 ж. – бүгін)</span>
+          <span class="badge">🔍 А бөлімі: 45 балл</span>
+          <span class="badge">✍️ В бөлімі: 25 балл</span>
         </div>
-
-        <div class="grid-cards">
-            <div class="feature-box" onclick="showSection('topics', 1)">
-                <h3>📚 9–10 сынып тақырыптары</h3>
-                <p>1905–1945 жж. және 1946–бүгінгі күнге дейінгі басты оқиғалар, PEST кестесі және бейнесабақтар.</p>
-            </div>
-            <div class="feature-box" onclick="showSection('sources', 2)">
-                <h3>🔍 Дереккөздерді талдау</h3>
-                <p>Тарихи деректің авторы, мақсаты, құндылығы мен шектеулерін бағалау алгоритмі.</p>
-            </div>
-            <div class="feature-box" onclick="showSection('workshop', 3)">
-                <h3>✍️ Эссе шеберханасы (PEEL)</h3>
-                <p>Аргументативті эссе құрылымы, PEEL әдісі және дайын шаблондар.</p>
-            </div>
-            <div class="feature-box" onclick="showSection('essay-ai', 5)">
-                <h3>🤖 AI Эссе тексеру (25 балл)</h3>
-                <p>БМ 1 (10 балл) және БМ 2 (15 балл) критерийлері бойынша автоматты бағалау және ұсыныстар.</p>
-            </div>
+        <div style="display:flex; flex-wrap:wrap; gap:0.65rem;">
+          <a href="#grade-9" class="btn btn-light">9-сыныптан бастау →</a>
+          <a href="#essay-workshop" class="btn btn-primary">Эссе шеберханасына өту</a>
         </div>
-    </section>
+      </div>
 
-    <!-- 2. ТАҚЫРЫПТАР -->
-    <section id="topics" class="section">
+      <!-- Оқу прогресі -->
+      <div class="progress-card">
+        <div class="progress-top">
+          <span>📈 Жалпы дайындық прогресі</span>
+          <span id="progress-text">Меңгерілді: 0 / 0 тақырып (0%)</span>
+        </div>
+        <div class="progress-bar-bg">
+          <div class="progress-bar-fill" id="progress-fill"></div>
+        </div>
+      </div>
+
+      <!-- Бөлімдерге жылдам өту карточкалары -->
+      <div class="grid-cards">
         <div class="card">
-            <h2>Тақырыптар және PEST талдау</h2>
-            <p style="margin-bottom: 14px; color: var(--muted);">Тақырып атауын басып, зерттеу сұрақтарын, PEST кестесін және YouTube бейнесабағын ашыңыз:</p>
-            <div class="grade-tabs">
-                <button class="grade-btn active" onclick="filterGrade('9', this)">9-сынып (1905–1945 жж.)</button>
-                <button class="grade-btn" onclick="filterGrade('10', this)">10-сынып (1946 ж. – бүгін)</button>
-            </div>
-            <div id="topics-container"></div>
+          <h3>📘 Қазақстан тарихы 9 сынып</h3>
+          <p>1905–1945 жж. аралығындағы тақырыптар, зерттеу сұрақтары, PEST кестелері, блиц-тест және 1 беттік PDF конспект.</p>
+          <a href="#grade-9" class="btn btn-outline">Бөлімді ашу</a>
         </div>
-    </section>
-
-    <!-- 3. ДЕРЕККӨЗДЕР -->
-    <section id="sources" class="section">
         <div class="card">
-            <h2>Дереккөздермен жұмыс істеу алгоритмі</h2>
-            <p>Деректі талдағанда <strong>авторын, уақытын, мақсатын, негізгі ақпаратын және тарихи маңызын</strong> анықтаңыз:</p>
-            <ul class="q-list">
-                <li><strong>Дерек не туралы?</strong> Негізгі мазмұнын қысқаша анықтаңыз.</li>
-                <li><strong>Кім және қашан жазды/жасады?</strong> Автор мен тарихи контекст.</li>
-                <li><strong>Деректің көзқарасы қандай?</strong> Мақсаты мен ықтимал шектеулерін бағалаңыз.</li>
-                <li><strong>Дерек нені дәлелдейді?</strong> Өз жауабыңызға нақты дәлел ретінде қолданыңыз.</li>
-            </ul>
-            <div class="formula-box">
-                Аргумент құрастыру формуласы: Пікір → Дәлел/факт → Түсіндіру → Сұраққа байланыс.
-            </div>
-
-            <h3>SWOT және PEST / STEP талдау құралдары</h3>
-            <table>
-                <thead>
-                    <tr>
-                        <th>SWOT талдау</th>
-                        <th>PEST / STEP талдау</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td>
-                            <strong>S</strong> – күшті жақтары<br>
-                            <strong>W</strong> – әлсіз жақтары<br>
-                            <strong>O</strong> – мүмкіндіктер<br>
-                            <strong>T</strong> – қауіп-қатер
-                        </td>
-                        <td>
-                            <strong>P</strong> – саяси фактор<br>
-                            <strong>E</strong> – экономикалық фактор<br>
-                            <strong>S</strong> – әлеуметтік фактор<br>
-                            <strong>T</strong> – технологиялық (мәдени) фактор
-                        </td>
-                    </tr>
-                </tbody>
-            </table>
+          <h3>📙 Қазақстан тарихы 10 сынып</h3>
+          <p>1946 жылдан бүгінгі күнге дейінгі тарихи кезеңдер, Тың игеру, Желтоқсан оқиғасы және Тәуелсіздік жылдары.</p>
+          <a href="#grade-10" class="btn btn-outline">Бөлімді ашу</a>
         </div>
-    </section>
-
-    <!-- 4. ЭССЕ ШЕБЕРХАНАСЫ -->
-    <section id="workshop" class="section">
         <div class="card">
-            <h2>Тарихи аргументативті эссе шеберханасы</h2>
-            
-            <h3>Жазу құрылымы</h3>
-            <ul class="q-list">
-                <li><strong>Кіріспе:</strong> мәселені таныстыру, тезис/позиция.</li>
-                <li><strong>Біріншіден:</strong> негізгі аргумент және тарихи факт, түсіндіру.</li>
-                <li><strong>Екіншіден:</strong> екінші аргумент, факт және талдау.</li>
-                <li><strong>Үшіншіден:</strong> қосымша аргумент немесе тарихи байланыс.</li>
-                <li><strong>Алайда:</strong> қарсы пікір, шектеу немесе балама көзқарас (орынды болса).</li>
-                <li><strong>Қорыта айтқанда:</strong> тезиске оралу, жалпы тұжырым, 1–2 ұсыныс.</li>
-            </ul>
-
-            <h3>Пайдалануға болатын байланыстырушы сөздер</h3>
-            <table>
-                <thead>
-                    <tr>
-                        <th>Бөлім</th>
-                        <th>Тірек сөздер</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td><strong>Аргумент</strong></td>
-                        <td>Біріншіден…, Екіншіден…, Үшіншіден…, Мәселен…, Бұған дәлел…</td>
-                    </tr>
-                    <tr>
-                        <td><strong>Талдау</strong></td>
-                        <td>Бұл жағдай … көрсетеді; Себебі…; Нәтижесінде…; Осыдан … байқауға болады.</td>
-                    </tr>
-                    <tr>
-                        <td><strong>Қарсы пікір</strong></td>
-                        <td>Алайда…; Дегенмен…; Екінші жағынан…</td>
-                    </tr>
-                    <tr>
-                        <td><strong>Қорытынды</strong></td>
-                        <td>Қорыта айтқанда…; Сондықтан…; Осы мәселені шешу үшін…</td>
-                    </tr>
-                </tbody>
-            </table>
-
-            <h3>PEEL әдісі: тарихи аргумент құрастыру</h3>
-            <table>
-                <thead>
-                    <tr>
-                        <th>Элемент</th>
-                        <th>Мағынасы</th>
-                        <th>Бастау үлгісі</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td><strong>P — Point (Пікір)</strong></td>
-                        <td>Абзацтың негізгі ойын нақты тұжырымдаңыз.</td>
-                        <td>«Біріншіден, ...»</td>
-                    </tr>
-                    <tr>
-                        <td><strong>E — Evidence (Дәлел)</strong></td>
-                        <td>Тарихи дерек, дата, тұлға, оқиға келтіріңіз.</td>
-                        <td>«Мұны ... оқиғасы/дерегі дәлелдейді.»</td>
-                    </tr>
-                    <tr>
-                        <td><strong>E — Explain (Түсіндіру)</strong></td>
-                        <td>Дәлелдің аргументті қалай қолдайтынын талдаңыз.</td>
-                        <td>«Бұл ... екенін көрсетеді, себебі ...»</td>
-                    </tr>
-                    <tr>
-                        <td><strong>L — Link (Байланыстыру)</strong></td>
-                        <td>Ойды эссе сұрағына/тезиске байланыстырыңыз.</td>
-                        <td>«Сондықтан бұл ... пікірді негіздейді.»</td>
-                    </tr>
-                </tbody>
-            </table>
-
-            <h3>PEEL жазу үлгісі (Тақырып: «Тың игеру Қазақстанға оң әсер етті ме?»)</h3>
-            <div class="sample-box">
-                <p><strong>P (Пікір):</strong> Тың игеру Қазақстанда ауыл шаруашылығы өндірісінің көлемін арттыруға ықпал етті.</p>
-                <p><strong>E (Дәлел):</strong> Тың игеру кезінде жаңа егістік алқаптары ашылып, ауылдарға техника, жұмыс күші және инфрақұрылым тартылды.</p>
-                <p><strong>E (Түсіндіру):</strong> Бұл астық өндіру көлемінің ұлғаюына және жаңа елді мекендердің қалыптасуына әсер етті, алайда ұзақ мерзімде топырақ эрозиясы мен экологиялық қиындықтар да байқалды.</p>
-                <p><strong>L (Байланыстыру):</strong> Демек, тың игеру экономикалық өзгерістерге ықпал еткенімен, оның нәтижесін әлеуметтік және экологиялық салдарымен бірге бағалау қажет.</p>
-            </div>
+          <h3>🔍 Дереккөздермен жұмыс істеуде нұсқаулық</h3>
+          <p>Деректің авторы, мақсаты, құндылығы мен шектеулерін талдау алгоритмі, SWOT/PEST және интерактивті жаттығу.</p>
+          <a href="#sources-guide" class="btn btn-outline">Нұсқаулықты оқу</a>
         </div>
-    </section>
-
-    <!-- 5. БАҒАЛАУ ЖҮЙЕСІ -->
-    <section id="grading" class="section">
         <div class="card">
-            <h2>Бағалау жүйесі: Барлығы 70 балл</h2>
-            <p><strong>А бөлімі – 45 балл</strong> (Дереккөздермен жұмыс) &nbsp;|&nbsp; <strong>В бөлімі – 25 балл</strong> (Тарихи эссе)</p>
-            
-            <h3>А бөлімі. Дереккөздермен жұмыс – 45 балл</h3>
-            <table>
-                <thead>
-                    <tr>
-                        <th>Тапсырма</th>
-                        <th>Бағалау міндеті</th>
-                        <th>Баллы</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td>(а) сұрағы</td>
-                        <td>БМ 1 – Білу және түсіну (6) + БМ 3 – Бағалау (6)</td>
-                        <td><strong>12</strong></td>
-                    </tr>
-                    <tr>
-                        <td>(в) сұрағы</td>
-                        <td>БМ 1 (5) + БМ 2 – Талдау (5) + БМ 3 – Бағалау (5)</td>
-                        <td><strong>15</strong></td>
-                    </tr>
-                    <tr>
-                        <td>(с) сұрағы</td>
-                        <td>БМ 2 – Талдау (12) + БМ 3 – Бағалау (6)</td>
-                        <td><strong>18</strong></td>
-                    </tr>
-                    <tr>
-                        <td colspan="2"><strong>А бөлімі бойынша барлығы</strong></td>
-                        <td><strong>45</strong></td>
-                    </tr>
-                </tbody>
-            </table>
-            <ul class="q-list">
-                <li><strong>(а) – 12 балл:</strong> деректің мазмұнын түсіну, тарихи білімді қолдану, дерек авторы/мақсаты/құндылығы/шектеуін бағалау.</li>
-                <li><strong>(в) – 15 балл:</strong> деректер мен тарихи білімді байланыстырып, себеп-салдарын талдау; аргументпен дәлелдеу; бағалау.</li>
-                <li><strong>(с) – 18 балл:</strong> пікірді нақты білдіру, талдау және бағалау, деректер мен тарихи фактілерді қолданып, негізделген қорытынды жасау.</li>
-            </ul>
-
-            <h3>В бөлімі. Тарихи эссе – 25 балл</h3>
-            <table>
-                <thead>
-                    <tr>
-                        <th>Бағалау міндеті</th>
-                        <th>Дағды</th>
-                        <th>Баллы</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td><strong>БМ 1</strong></td>
-                        <td>Білу және түсіну: дәл әрі орынды тарихи білім мен фактілер</td>
-                        <td><strong>10</strong></td>
-                    </tr>
-                    <tr>
-                        <td><strong>БМ 2</strong></td>
-                        <td>Талдау: себеп-салдар, салыстыру, байланыс, аргументтің жүйелілігі</td>
-                        <td><strong>15</strong></td>
-                    </tr>
-                    <tr>
-                        <td colspan="2"><strong>Барлығы</strong></td>
-                        <td><strong>25</strong></td>
-                    </tr>
-                </tbody>
-            </table>
-
-            <h3>Эссені өзіндік тексеру критерийлері</h3>
-            <table>
-                <thead>
-                    <tr>
-                        <th>Критерий</th>
-                        <th>Тексеру сұрағы</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td><strong>Тезис/позиция</strong></td>
-                        <td>Мен сұраққа нақты жауап беретін позиция білдірдім бе?</td>
-                    </tr>
-                    <tr>
-                        <td><strong>Тарихи білім</strong></td>
-                        <td>Мерзім, тұлға, оқиға және нақты фактілер қолданылды ма?</td>
-                    </tr>
-                    <tr>
-                        <td><strong>Аргумент</strong></td>
-                        <td>Әр пікір дәлелмен бекітілді ме?</td>
-                    </tr>
-                    <tr>
-                        <td><strong>Талдау</strong></td>
-                        <td>Себеп-салдар, байланыс немесе салыстыру көрсетілді ме?</td>
-                    </tr>
-                    <tr>
-                        <td><strong>Бағалау</strong></td>
-                        <td>Оқиғаның маңызы, шектеуі немесе қарсы көзқарасы бағаланды ма?</td>
-                    </tr>
-                    <tr>
-                        <td><strong>Қорытынды</strong></td>
-                        <td>Тезиске оралып, ой түйін және ұсыныс берілді ме?</td>
-                    </tr>
-                </tbody>
-            </table>
+          <h3>📊 Сыртқы жиынтық бағалау жүйесі</h3>
+          <p>70 балдық бағалау критерийлері (А бөлімі — 45 балл, В бөлімі — 25 балл) және ұпай есептеу калькуляторы.</p>
+          <a href="#assessment" class="btn btn-outline">Критерийлерді көру</a>
         </div>
-    </section>
-
-    <!-- 6. ЭССЕ ЖАЗУ АЛАҢЫ (AI ТЕКСЕРУ) -->
-    <section id="essay-ai" class="section">
         <div class="card">
-            <h2>🤖 Эссе жазу алаңы (AI Автоматты тексеру жүйесі)</h2>
-            <p style="margin-bottom: 12px;">Үш нұсқаның бірін таңдап, PEEL құрылымымен (Кіріспе, Негізгі бөлім, Қорытынды) эссе жазыңыз:</p>
-            
-            <label for="essay-topic"><strong>Эссе тақырыбын таңдаңыз:</strong></label>
-            <select id="essay-topic">
-                <option value="1">1-нұсқа: 1916 жылғы ұлт-азаттық көтеріліс неліктен бүкілхалықтық сипат алды?</option>
-                <option value="2">2-нұсқа: Тың және тыңайған жерлерді игеру саясаты Қазақстанға қалай әсер етті?</option>
-                <option value="3">3-нұсқа: Астананы көшіру неліктен ұтымды стратегиялық шешім болып табылды?</option>
-            </select>
-
-            <label for="essay-input"><strong>Эссе мәтіні:</strong></label>
-            <textarea id="essay-input" placeholder="Кіріспе (тезис)...&#10;&#10;Біріншіден, ... (Пікір -> Дәлел -> Түсіндіру -> Байланыс)&#10;&#10;Екіншіден, ...&#10;&#10;Алайда, ...&#10;&#10;Қорыта айтқанда, ..."></textarea>
-
-            <button class="btn-primary" onclick="evaluateEssayAI()">🔍 AI арқылы тексеру (25 балл)</button>
-
-            <div id="ai-output" class="ai-result">
-                <h3>📊 AI Талдау және Бағалау нәтижесі</h3>
-                <div class="score-box">
-                    <div class="score-pill" style="border-color: var(--primary); color: var(--primary);">Жалпы балл: <span id="total-score">0</span> / 25</div>
-                    <div class="score-pill">БМ 1 (Білу және түсіну): <span id="bm1-score">0</span> / 10</div>
-                    <div class="score-pill">БМ 2 (Талдау және аргумент): <span id="bm2-score">0</span> / 15</div>
-                </div>
-                <div id="ai-feedback"></div>
-                <h4 style="margin-top: 14px; color: var(--primary-dark);">💡 Жақсарту бойынша ұсыныстар:</h4>
-                <ul id="ai-recommendations" class="q-list"></ul>
-            </div>
+          <h3>✍️ Эссе шеберханасы</h3>
+          <p>PEEL әдісі, тарихи фактілермен жазылған үлгі, 30 минуттық емтихан таймері, сөз санағыш және AI тексеру алаңы.</p>
+          <a href="#essay-workshop" class="btn btn-outline">Эссе жазу</a>
         </div>
+      </div>
     </section>
 
-    <!-- 7. БЕЙНЕРОЛИКТЕР -->
-    <section id="videos" class="section">
+    <!-- 2. ҚАЗАҚСТАН ТАРИХЫ 9 СЫНЫП -->
+    <section id="grade-9" class="page-section">
+      <div class="section-header">
+        <h2>📘 Қазақстан тарихы 9 сынып (1905–1945 жж.)</h2>
+        <p>Тақырып атауын басып, зерттеу сұрағын, PEST кестесін, блиц-тестті ашыңыз немесе 1 беттік PDF конспект жүктеңіз.</p>
+      </div>
+
+      <div class="filter-bar">
+        <input type="text" id="search-9" placeholder="9-сынып бойынша іздеу (мысалы: 1916, Алаш, ашаршылық)..." />
+        <select id="status-filter-9">
+          <option value="all">Барлық тақырыптар</option>
+          <option value="done">Меңгерілгендері ✓</option>
+          <option value="todo">Әлі оқылмағандары</option>
+        </select>
+      </div>
+
+      <div id="topics-list-9"></div>
+    </section>
+
+    <!-- 3. ҚАЗАҚСТАН ТАРИХЫ 10 СЫНЫП -->
+    <section id="grade-10" class="page-section">
+      <div class="section-header">
+        <h2>📙 Қазақстан тарихы 10 сынып (1946 ж. – бүгінгі күн)</h2>
+        <p>Соғыстан кейінгі кезеңнен Тәуелсіз Қазақстанның дамуына дейінгі тақырыптар, PEST талдау және PDF конспектілер.</p>
+      </div>
+
+      <div class="filter-bar">
+        <input type="text" id="search-10" placeholder="10-сынып бойынша іздеу (мысалы: Тың игеру, 1986, Астана)..." />
+        <select id="status-filter-10">
+          <option value="all">Барлық тақырыптар</option>
+          <option value="done">Меңгерілгендері ✓</option>
+          <option value="todo">Әлі оқылмағандары</option>
+        </select>
+      </div>
+
+      <div id="topics-list-10"></div>
+    </section>
+
+    <!-- 4. ДЕРЕККӨЗДЕРМЕН ЖҰМЫС ІСТЕУДЕ НҰСҚАУЛЫҚ -->
+    <section id="sources-guide" class="page-section">
+      <div class="section-header">
+        <h2>🔍 Дереккөздермен жұмыс істеуде нұсқаулық</h2>
+        <p>А бөліміндегі (45 балл) тарихи құжаттар, статистикалық кестелер мен визуалды деректерді талдау алгоритмі.</p>
+      </div>
+
+      <div class="grid-cards" style="margin-bottom:1.25rem;">
         <div class="card">
-            <h2>🎬 Тақырыптық бейнероликтер (YouTube)</h2>
-            <p style="margin-bottom: 16px;">Әр бөлім бойынша бейнесабақтарды тікелей YouTube желісінен көру үшін батырмаларды басыңыз:</p>
-            <div id="videos-list" class="grid-cards"></div>
+          <h3>1-қадам: Мазмұны және контекст</h3>
+          <p><strong>Дерек не туралы?</strong> Негізгі идеяны 1–2 сөйлеммен түйіндеңіз. <strong>Кім және қашан жазды?</strong> Автордың лауазымы мен тарихи кезеңді анықтаңыз.</p>
         </div>
+        <div class="card">
+          <h3>2-қадам: Мақсаты мен көзқарасы</h3>
+          <p>Автор бұл деректі не үшін жасады (үгіт-насихат, ресми есеп, жеке естелік, сын)? Оның субъективті ұстанымын бағалаңыз.</p>
+        </div>
+        <div class="card">
+          <h3>3-қадам: Құндылығы мен шектеуі</h3>
+          <p><strong>Құндылығы:</strong> сол дәуірдің нақты айғағы болуы. <strong>Шектеуі:</strong> біржақтылық, цензура немесе толық емес деректер.</p>
+        </div>
+      </div>
+
+      <div class="card" style="margin-bottom:1.25rem;">
+        <h3>Аргумент құрастыру формуласы және SWOT / PEST құралдары</h3>
+        <p><strong>Формула:</strong> Пікір (Point) → Дәлел/дерек (Evidence) → Түсіндіру (Explain) → Сұраққа байланыс (Link).</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>SWOT талдау</th>
+                <th>PEST / STEP талдау</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>
+                  <strong>S (Strengths)</strong> – күшті жақтары<br>
+                  <strong>W (Weaknesses)</strong> – әлсіз жақтары<br>
+                  <strong>O (Opportunities)</strong> – мүмкіндіктер<br>
+                  <strong>T (Threats)</strong> – қауіп-қатерлер
+                </td>
+                <td>
+                  <strong>P (Political)</strong> – саяси фактор (заңдар, реформалар, билік)<br>
+                  <strong>E (Economic)</strong> – экономикалық фактор (өндіріс, салық, сауда)<br>
+                  <strong>S (Social)</strong> – әлеуметтік фактор (демография, тұрмыс, білім)<br>
+                  <strong>T (Technological)</strong> – технологиялық және мәдени фактор
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Интерактивті дереккөз жаттығуы -->
+      <div class="card">
+        <h3>📝 Практикалық жаттығу (А бөлімі үлгісі — 45 балл)</h3>
+        <div class="source-excerpt">
+          <strong>А дерегі:</strong> «1916 жылғы 25 маусымдағы патша жарлығы бойынша Түркістан мен Дала өлкесінен 19 бен 43 жас аралығындағы бұратана ер-азаматтарды майданның қара жұмысына алу көзделді. Егін жинау науқаны қарсаңында шыққан бұл жарлық және туу туралы куәліктің болмауы жергілікті болыстардың парақорлығына жол ашты.» — <em>Мұрағат құжаттарынан үзінді</em>.
+        </div>
+
+        <div style="margin-bottom:0.9rem;">
+          <label><strong>(а) сұрағы (12 балл):</strong> А дерегінің авторы, мақсаты және тарихшы үшін құндылығы мен шектеуін бағалаңыз.</label>
+          <textarea rows="3" placeholder="Жауабыңызды осында жазыңыз..."></textarea>
+        </div>
+        <div style="margin-bottom:0.9rem;">
+          <label><strong>(в) сұрағы (15 балл):</strong> Дерек пен өз біліміңізге сүйеніп, 1916 жылғы көтерілістің басталуына әсер еткен 2 себепті талдаңыз.</label>
+          <textarea rows="3" placeholder="Себеп-салдарлық талдау жазыңыз..."></textarea>
+        </div>
+        <div style="margin-bottom:0.9rem;">
+          <label><strong>(с) сұрағы (18 балл):</strong> «1916 жылғы көтеріліске тек 25 маусым жарлығы себеп болды» деген пікірмен қаншалықты келісесіз? Дәлелді қорытынды жасаңыз.</label>
+          <textarea rows="3" placeholder="Пікір + дәлел + қарсы уәж + қорытынды..."></textarea>
+        </div>
+
+        <button type="button" class="btn btn-primary" onclick="toggleModelAnswer('source-ans-1')">Үлгі жауап пен дескрипторларды көру</button>
+        <div id="source-ans-1" class="model-answer">
+          <strong>Үлгі жауап бағдары:</strong><br>
+          • <strong>(а):</strong> Ресми әкімшілік-мұрағат құжаты. Құндылығы — жарлықтың нақты мерзімі (25 маусым 1916 ж.) мен жас шегін (19–43) көрсетеді. Шектеуі — көтерілісшілердің өз көзқарасын толық бейнелемейді.<br>
+          • <strong>(в):</strong> 1) Экономикалық себеп: егін орағы кезінде жұмыс қолының алынуы шаруашылықты күйретті. 2) Әлеуметтік әділетсіздік: метрикалық куәліктің жоқтығынан болыстар кедейлердің балаларын тізімге қосып, байларды босатты.<br>
+          • <strong>(с):</strong> Жарлық — басты <em>түрткі (сылтау)</em>, алайда негізгі алғышарттар бұрын қалыптасты (отарлық қоныстандыру саясаты, жердің тартып алынуы, салықтардың өсуі). Екі жақты бағалау толық балл береді.
+        </div>
+      </div>
     </section>
-</main>
 
-<script>
-const syllabusData = [
-    {
-        grade: "9",
-        code: "9.1 А",
-        title: "ХХ ғасырдың басындағы Қазақстан",
-        questions: [
-            "Не себепті А.Байтұрсынов: «Қазақ ұлтының өмір сүруінің өзі проблемаға айналды» деп санады?",
-            "1916 жылғы ұлт-азаттық көтеріліс неліктен бүкілхалықтық сипат алды?",
-            "Қазақстанда 1917 жылы саяси белсенділіктің артуы қандай оқиғалардан көрініс тапты?",
-            "Қазақ зиялылары ұлттық мүдделерді қалайша қорғады?",
-            "Неліктен «Алаш» партиясы халық қолдауына ие болды?"
-        ],
-        pest: {
-            P: "Патша үкіметінің отарлау саясаты, 1916 ж. 25 маусым жарлығы, 1917 ж. Ақпан төңкерісі және «Алаш» партиясының құрылуы.",
-            E: "Қазақтардың шұрайлы жерлерінің қоныс аударушыларға тартып алынуы, соғыс салықтарының өсуі, шаруашылықтың күйзелуі.",
-            S: "Ұлттық интеллигенцияның (Ә.Бөкейхан, А.Байтұрсынұлы, М.Дулатұлы) халықты оятуы, бұқаралық көтерілістер мен босқыншылық.",
-            T: "«Қазақ» газеті мен «Айқап» журналы арқылы ұлттық баспасөздің қалыптасуы, ағартушылық идеялардың таралуы."
-        },
-        ytQuery: "ХХ ғасырдың басындағы Қазақстан Алаш партиясы 1916 жылғы көтеріліс"
-    },
-    {
-        grade: "9",
-        code: "9.2 А",
-        title: "Қазақстанда кеңестік жүйенің орнығуы",
-        questions: [
-            "Қазан төңкерісі халық арасында қандай үміт тудырды?",
-            "Алаш Орда үкіметі мен Түркістан (Қоқан) автономиясының идеялары неліктен жүзеге аспады?",
-            "Қазақ Автономиялық кеңестік Республикасы құрылуының тарихи маңызы неде?",
-            "Қазақ жерінің тұтастығын қалпына келтірудегі ұлт зиялыларының рөлі қандай болды?",
-            "Қазақстан үшін жаңа экономикалық саясаттың артықшылықтары қандай болды?",
-            "Кеңестік идеология демократиялық ұстанымдарға сай болды ма?"
-        ],
-        pest: {
-            P: "Кеңес өкіметінің орнауы, Алаш Орда мен Түркістан автономиясының таратылуы, 1920 ж. ҚазАКСР құрылуы, 1924 ж. ұлттық-мемлекеттік межелеу.",
-            E: "«Әскери коммунизм» саясатынан Жаңа экономикалық саясатқа (ЖЭС) көшу, азық-түлік салығының енгізілуі, сауданың жандануы.",
-            S: "Азамат соғысының ауыртпалығы, 1921–1922 жж. ашаршылық, ұлт зиялыларының (Ә.Ермеков, А.Байтұрсынұлы) шекараны бекітудегі еңбегі.",
-            T: "Сауатсыздықты жою науқанының басталуы, мемлекеттік басқару мен байланыс жүйелерінің қайта құрылуы."
-        },
-        ytQuery: "Қазақстанда кеңестік жүйенің орнығуы ҚазАКСР ЖЭС"
-    },
-    {
-        grade: "9",
-        code: "9.3 А",
-        title: "Қазақстан тоталитарлық жүйенің нығаюы кезеңінде",
-        questions: [
-            "Қазақстандағы индустрияландыру саясатының қарама-қайшылығы неде?",
-            "Неліктен ұжымдастыру саясаты «ұлы нәубетке» әкеліп соқтырды?",
-            "Сталиндік режим не себепті зиялыларға «халық жауы» деген айып тақты?"
-        ],
-        pest: {
-            P: "Сталиндік тоталитарлық режимнің орнауы, Ф.Голощекиннің «Кіші Қазан» бағыты, 1937–1938 жж. жаппай саяси қуғын-сүргін.",
-            E: "Индустрияландырудың шикізаттық бағыты, күштеп ұжымдастыру және көшпелі мал шаруашылығының күйреуі.",
-            S: "1930–1932 жж. «Ұлы нәубет» ашаршылығы, миллиондаған адам шығыны, босқыншылық, ГУЛАГ лагерьлерінің (АЛЖИР, Карлаг) ашылуы.",
-            T: "Түрксіб теміржолының салынуы, Қарағанды, Балқаш, Шымкент ірі өнеркәсіп орындарының іске қосылуы."
-        },
-        ytQuery: "Қазақстандағы индустрияландыру ұжымдастыру 1937 қуғын сүргін"
-    },
-    {
-        grade: "9",
-        code: "9.3 В",
-        title: "Кеңестік Қазақстанның мәдениеті: білім мен ғылым",
-        questions: [
-            "Неліктен Ахмет Байтұрсынұлын ұлт ұстазы деп танимыз?",
-            "Білім мен ғылым саласының қандай жетістіктері мен кемшіліктері болды?",
-            "Қаныш Сәтбаевтың феномені неде?"
-        ],
-        pest: {
-            P: "Білім мен ғылымның кеңестік идеологияға бағындырылуы, әліпби реформалары (төте жазу → латын → кириллица).",
-            E: "Қазақстанның табиғи ресурстарын (Жезқазған мысы т.б.) ғылыми барлау арқылы өндірістік қуаттың артуы.",
-            S: "Жаппай сауатсыздықтың жойылуы, алғашқы жоғары оқу орындарының (ҚазПИ, ҚазМУ) ашылуы.",
-            T: "Қ.Сәтбаевтың геологиялық ғылыми жаңалықтары, КСРО ҒА Қазақ филиалының құрылуы, А.Байтұрсынұлының тіл білімі еңбектері."
-        },
-        ytQuery: "Ахмет Байтұрсынұлы Қаныш Сәтбаев Кеңестік Қазақстан білім ғылым"
-    },
-    {
-        grade: "9",
-        code: "9.4 А",
-        title: "Кеңестік Қазақстанның мәдениеті: әдебиет пен өнер",
-        questions: [
-            "Қазақ әдебиетінде социалистік реализм қалай көрініс тапты?",
-            "Қазақ өнерінің жаңа белеске көтерілуі неден байқалды?"
-        ],
-        pest: {
-            P: "Мәдениетте «социалистік реализм» әдісінің міндеттелуі, цензураның күшеюі.",
-            E: "Мәдениет ошақтарының (театрлар, филармония, киностудия) мемлекеттік қаржыландырылуы.",
-            S: "М.Әуезов, С.Сейфуллин, І.Жансүгіров, Б.Майлин шығармашылығы, 1936 ж. Мәскеудегі қазақ өнерінің онкүндігі.",
-            T: "Ұлттық опера («Қыз Жібек»), кәсіби театр өнері, Күләш Байсейітова мен Әміре Қашаубаевтың өнері, алғашқы дыбысты кино («Амангелді»)."
-        },
-        ytQuery: "Кеңестік Қазақстан әдебиеті мен өнері 1920 1930"
-    },
-    {
-        grade: "9",
-        code: "9.4 В",
-        title: "Қазақстан Ұлы Отан соғысы жылдарында",
-        questions: [
-            "Қазақстандық жауынгерлер Ұлы Отан соғысында қандай ерліктерімен танылды?",
-            "«Бәрі майдан үшін, бәрі Жеңіс үшін!» ұраны қалай жүзеге асты?",
-            "Соғыс жылдарындағы Қазақстанның мәдени жетістіктері қандай болды?",
-            "Неліктен Қазақстан депортацияланған халықтардың өлкесіне айналды?"
-        ],
-        pest: {
-            P: "Елдің әскери жағдайға көшуі, тұтас халықтарды (неміс, шешен, ингуш, корей т.б.) Қазақстанға күштеп депортациялау.",
-            E: "Эвакуацияланған 220-дан астам зауыт пен фабриканы қабылдау, «10 оқтың 9-ы Қазақстанда құйылды».",
-            S: "1,2 млн қазақстандықтың майданға аттануы, Бауыржан Момышұлы, Әлия, Мәншүк ерліктері, тыл еңбеккерлерінің жанқиярлығы.",
-            T: "Қорғаныс өнеркәсібі мен металлургияның жедел дамуы, Алматыда біріккен киностудияның (ЦОКС) жұмысы, М.Әуезовтің «Абай жолы»."
-        },
-        ytQuery: "Қазақстан Ұлы Отан соғысы жылдарында депортация"
-    },
-    {
-        grade: "10",
-        code: "10.1 А",
-        title: "Қазақстан Ұлы Отан соғысынан кейінгі жылдарда (1946–1953 жж.)",
-        questions: [
-            "Соғыстан кейін қазақстандықтардың өмірі қалай өзгерді?",
-            "Неліктен Қазақстан ядролық сынақтар алаңына айналды?",
-            "Неліктен тарихшы Е. Бекмаханов 25 жылға бас бостандығынан айырылды?"
-        ],
-        pest: {
-            P: "«Қырғи-қабақ соғыстың» басталуы, «Бекмаханов ісі» және ұлт зиялыларын қудалаудың жаңа толқыны.",
-            E: "Бейбіт экономикаға көшу, карточка жүйесінің жойылуы, 1947 ж. ақша реформасы, ауыл шаруашылығының ауыр жағдайы.",
-            S: "Халықтың әлеуметтік жағдайының қиындығы, Семей полигоны маңындағы тұрғындар денсаулығына төнген қауіп.",
-            T: "1946 ж. Қазақ КСР Ғылым академиясының ашылуы, 1949 ж. Семей ядролық полигонында алғашқы атом бомбасының сыналуы."
-        },
-        ytQuery: "Қазақстан 1946 1953 Семей полигоны Бекмаханов ісі"
-    },
-    {
-        grade: "10",
-        code: "10.1 В",
-        title: "Қазақстан «Жылымық» кезеңінде (1954–1964 жж.)",
-        questions: [
-            "Жылымық кезеңі қандай саяси өзгерістерге әкелді?",
-            "Тың және тыңайған жерлерді игеру саясаты Қазақстанға қалай әсер етті?",
-            "Қазақстанның табиғи ресурстарын игеруде ұлттық мүдде қаншалықты ескерілді?"
-        ],
-        pest: {
-            P: "Н.Хрущевтің жеке басқа табынуды сынауы, саяси қуғын-сүргін құрбандарын ішінара ақтау, Ж.Тәшеневтің жер тұтастығын қорғауы.",
-            E: "1954 ж. Тың және тыңайған жерлерді игеру, астық өндірісінің өсуі, бірақ мал шаруашылығы мен экологияға зиян келуі.",
-            S: "Тың игеруге 2 млн-ға жуық адамның келуі, демографиялық теңгерімнің өзгеруі, қазақ мектептерінің жабылуы, Теміртау оқиғасы.",
-            T: "1955 ж. Байқоңыр ғарыш айлағының салынуы, 1961 ж. Ю.Гагариннің ғарышқа ұшуы, ауыл шаруашылығын техникаландыру."
-        },
-        ytQuery: "Қазақстан Жылымық кезеңі Тың игеру Жұмабек Тәшенев"
-    },
-    {
-        grade: "10",
-        code: "10.2 А",
-        title: "Қазақстан «Тоқырау» кезеңінде (1965–1985 жж.)",
-        questions: [
-            "1965–1985 жылдар не себепті «Тоқырау» кезеңі деп аталды?",
-            "XX ғ. ІІ жартысында ұлттық мүдделерді қорғау қалай жүзеге асырылды?",
-            "Қазақстандағы урбандалу процесіне қандай факторлар әсер етті?"
-        ],
-        pest: {
-            P: "Әкімшіл-әміршіл жүйенің дағдарысы, Д.Қонаевтың республиканы басқаруы, 1979 ж. Целиноград оқиғасы (неміс автономиясына қарсылық).",
-            E: "1965 ж. Косыгин реформасы, экономиканың экстенсивті дамуы, тауар тапшылығы, шикізаттық тәуелділік.",
-            S: "Урбандалудың күшеюі, «Жас тұлпар» ұйымы, О.Сүлейменовтің «Аз и Я» кітабы, Арал теңізі мен Семей экологиялық апаттары.",
-            T: "Жаңа өнеркәсіптік қалалардың (Шевченко/Ақтау, Жаңаөзен) салынуы, мұнай-газ және энергетика салаларының дамуы."
-        },
-        ytQuery: "Қазақстан Тоқырау кезеңі 1965 1985 Дінмұхамед Қонаев"
-    },
-    {
-        grade: "10",
-        code: "10.2 В",
-        title: "Кеңестік Қазақстанның мәдениеті (1946–1985 жж.)",
-        questions: [
-            "Кеңестік білім беру саласындағы реформалар қандай мақсат көздеді?",
-            "XX ғ. ІІ жартысындағы ғылымның қай салалары көбірек дамыды?",
-            "Кеңестік идеология қазақ мәдениетінің дамуына қалай әсер етті?"
-        ],
-        pest: {
-            P: "Орыстандыру саясаты мен идеологиялық бақылаудың сақталуы, тарихи тақырыптарға шектеулер.",
-            E: "Білім мен ғылымды өндіріспен байланыстыру, политехникалық оқытуға басымдық беру.",
-            S: "Жалпыға бірдей орта білім беруге көшу, І.Есенберлиннің «Көшпенділер» трилогиясының ұлттық сананы оятуы.",
-            T: "Ядролық физика, астрофизика, металлургия ғылымдарының дамуы, қазақ киносының («Менің атым Қожа», «Қыз Жібек») жетістіктері."
-        },
-        ytQuery: "Кеңестік Қазақстан мәдениеті 1946 1985 Ілияс Есенберлин"
-    },
-    {
-        grade: "10",
-        code: "10.3 А",
-        title: "Қазақстан жаңаруға бетбұрыс кезеңінде (1986–1991 жж.)",
-        questions: [
-            "КСРО-ның ыдырауы: заңдылық па әлде кездейсоқтық па?",
-            "Желтоқсан оқиғасы демократия жаршысы бола алды ма?",
-            "Демократиялық үдерістер қоғамдық сананы қалайша өзгертті?"
-        ],
-        pest: {
-            P: "«Қайта құру» саясаты, 1986 ж. Желтоқсан көтерілісі, 1990 ж. Мемлекеттік егемендік туралы декларация, 1991 ж. Тәуелсіздік.",
-            E: "Экономикалық дағдарыс, инфляция, азық-түлік тапшылығы, нарықтық қатынастарға алғашқы қадамдар.",
-            S: "«Невада–Семей» антиядролық қозғалысы (1989 ж.), Алаш зиялыларының ақталуы, «Тіл туралы» заңның қабылдануы.",
-            T: "Жариялылық пен сөз бостандығы аясында тәуелсіз БАҚ-тың пайда болуы, 1991 ж. Т.Әубәкіровтің ғарышқа ұшуы."
-        },
-        ytQuery: "1986 Желтоқсан оқиғасы Қайта құру КСРО ыдырауы"
-    },
-    {
-        grade: "10",
-        code: "10.3 В",
-        title: "Қазақ мемлекеттілігінің қайта жаңғыруы (1991–1997 жж.)",
-        questions: [
-            "Қазақстан Республикасының «Тәуелсіздік туралы Конституциялық заңы» қабылдануының тарихи маңызы неде?",
-            "Саяси көшбасшының мемлекет тарихының бетбұрысты кезеңдеріндегі рөлі қандай болды?",
-            "1995 жылғы жаңа Конституцияны қабылдаудың қажеттілігі неде болды?",
-            "Қазақстанның халықаралық қауымдастыққа кірігуі қалай жүзеге асты?",
-            "Неліктен нарықтық экономикаға көшу барысында қиыншылықтар орын алды?",
-            "Қазақстандағы әлеуметтік-демографиялық процестердің ерекшеліктері неде?"
-        ],
-        pest: {
-            P: "1991 ж. 16 желтоқсан Тәуелсіздік заңы, мемлекеттік рәміздер, 1992 ж. БҰҰ-ға мүшелік, 1995 ж. Конституция.",
-            E: "Жоспарлы экономикадан нарықтық экономикаға көшу, жекешелендіру, 1993 ж. 15 қарашада ұлттық валюта – Теңгенің енгізілуі.",
-            S: "Көші-қон процестері, қандастардың елге оралуы, бастапқы кезеңдегі жұмыссыздық пен әлеуметтік қиындықтар.",
-            T: "Ядролық қарудан бас тарту, шетелдік инвестициялар мен жаңа технологияларды мұнай-газ саласына тарту."
-        },
-        ytQuery: "Қазақстан Тәуелсіздігі 1991 1997 Конституция Теңге"
-    },
-    {
-        grade: "10",
-        code: "10.4 А",
-        title: "Қазақстан Республикасының дамуы (1997 ж. – бүгінгі күнге дейін)",
-        questions: [
-            "«Қазақстан 2030 стратегиясын» қабылдау қажеттілігі неден туындады?",
-            "Қазақстан Республикасының ХХІ ғасырдағы экономикалық дамуының негізгі бағыттары қандай?",
-            "Қазақстан халқының әлеуметтік жағдайы қалай өзгерді?",
-            "Қазақстанның жаңа әлемдегі орны қандай?",
-            "Астананы көшіру неліктен ұтымды стратегиялық шешім болып табылды?",
-            "«Қазақстан – 2050 стратегиясы»: қандай жаңа саяси бағытты белгіледі?",
-            "«5 институтционалды реформаларды жүзеге асырудағы 100 нақты қадам» ұлт жоспары неліктен қабылданды?"
-        ],
-        pest: {
-            P: "Елорданы Астанаға көшіру (1997), «Қазақстан–2030» және «Қазақстан–2050» стратегиялары, «100 нақты қадам», ЕҚЫҰ саммиті.",
-            E: "Ұлттық қордың құрылуы, индустриялық-инновациялық даму бағдарламалары, «Нұрлы жол», транзиттік-логистикалық әлеует.",
-            S: "Халық санының 20 миллионға жетуі, орта таптың қалыптасуы, тұрғын үй және әлеуметтік қолдау бағдарламалары.",
-            T: "«Цифрлық Қазақстан», электронды үкімет (eGov), ЭКСПО-2017 жасыл энергетика көрмесі."
-        },
-        ytQuery: "Қазақстан 2030 2050 стратегиясы Астананы көшіру 100 нақты қадам"
-    },
-    {
-        grade: "10",
-        code: "10.4 В",
-        title: "Қазіргі заманғы Қазақстан мәдениеті (1991 жылдан бүгінге дейін)",
-        questions: [
-            "Жаһандану жағдайындағы қазақстандық білім мен ғылымның даму тенденциялары қандай?",
-            "Жаһандану дәуіріндегі ұлттық мәдениетті дамыту мен сақтау жолдары қандай?",
-            "Қазақстан қоғамында зайырлы мемлекет және діни сенім бостандығы ұстанымдары қалай үйлесім табуда?",
-            "«Мәңгілік Ел» идеясының біріктірушілік рөлі неде?"
-        ],
-        pest: {
-            P: "Зайырлы мемлекет қағидаты, діни сенім бостандығы, Әлемдік және дәстүрлі діндер лидерлерінің съезі, «Мәңгілік Ел» идеологиясы.",
-            E: "Мәдени туризм мен креативті индустрияны дамыту, білім мен ғылымды қаржыландыруды арттыру.",
-            S: "«Мәдени мұра» және «Рухани жаңғыру» бағдарламалары, ұлттық бірегейлік пен қоғамдық келісім.",
-            T: "«Болашақ» бағдарламасы, Назарбаев Университеті мен Зияткерлік мектептер, қазақ тілін латын графикасына көшіру бастамасы."
-        },
-        ytQuery: "Қазіргі заманғы Қазақстан мәдениеті Рухани жаңғыру Мәңгілік Ел"
-    }
-];
+    <!-- 5. СЫРТҚЫ ЖИЫНТЫҚ БАҒАЛАУ ЖҮЙЕСІ -->
+    <section id="assessment" class="page-section">
+      <div class="section-header">
+        <h2>📊 Сыртқы жиынтық бағалау жүйесі (Барлығы: 70 балл)</h2>
+        <p>Емтихан жұмысы екі бөлімнен тұрады: А бөлімі — дереккөздермен жұмыс (45 балл) және В бөлімі — тарихи эссе (25 балл).</p>
+      </div>
 
-function showSection(id, btnIndex) {
-    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
-    const target = document.getElementById(id);
-    if (target) target.classList.add('active');
-    
-    const navButtons = document.querySelectorAll('.nav-btn');
-    navButtons.forEach(b => b.classList.remove('active'));
-    if (typeof btnIndex === 'number' && navButtons[btnIndex]) {
-        navButtons[btnIndex].classList.add('active');
-    }
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-}
+      <div class="card" style="margin-bottom:1.25rem;">
+        <h3>А бөлімі. Дереккөздермен жұмыс — 45 балл</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Тапсырма</th>
+                <th>Бағалау міндеттері (БМ)</th>
+                <th>Тексерілетін дағдылар</th>
+                <th>Макс. балл</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>(а) сұрағы</strong></td>
+                <td>БМ 1 (6) + БМ 3 (6)</td>
+                <td>Дерек мазмұнын түсіну, авторы, мақсаты, құндылығы мен шектеуін бағалау</td>
+                <td><strong>12</strong></td>
+              </tr>
+              <tr>
+                <td><strong>(в) сұрағы</strong></td>
+                <td>БМ 1 (5) + БМ 2 (5) + БМ 3 (5)</td>
+                <td>Деректер мен тарихи білімді байланыстырып, себеп-салдарын талдау</td>
+                <td><strong>15</strong></td>
+              </tr>
+              <tr>
+                <td><strong>(с) сұрағы</strong></td>
+                <td>БМ 2 (12) + БМ 3 (6)</td>
+                <td>Пікірді нақты білдіру, талдау, қарсы пікірді ескеріп қорытынды жасау</td>
+                <td><strong>18</strong></td>
+              </tr>
+              <tr>
+                <td colspan="3"><strong>А бөлімі бойынша барлығы</strong></td>
+                <td><strong>45</strong></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
 
-function renderTopics(gradeFilter = '9') {
-    const container = document.getElementById('topics-container');
-    container.innerHTML = '';
-    const filtered = syllabusData.filter(item => item.grade === gradeFilter);
-    
-    filtered.forEach((item) => {
-        const ytUrl = "https://www.youtube.com/results?search_query=" + encodeURIComponent(item.ytQuery);
-        const div = document.createElement('div');
-        div.className = 'topic-item';
-        div.innerHTML = `
-            <div class="topic-header" onclick="toggleTopic(this)">
-                <span><strong>${item.code}.</strong> ${item.title}</span>
-                <span>▼</span>
-            </div>
-            <div class="topic-body">
-                <h3>Зерттеу сұрақтары:</h3>
-                <ul class="q-list">
-                    ${item.questions.map(q => `<li>${q}</li>`).join('')}
-                </ul>
-                <h3>PEST / Мәдени факторлар кестесі:</h3>
-                <table>
-                    <thead>
-                        <tr>
-                            <th style="width: 240px;">Фактор</th>
-                            <th>Мазмұны және тарихи талдау</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td><span class="pest-badge p-bg">P — Саяси</span></td>
-                            <td>${item.pest.P}</td>
-                        </tr>
-                        <tr>
-                            <td><span class="pest-badge e-bg">E — Экономикалық</span></td>
-                            <td>${item.pest.E}</td>
-                        </tr>
-                        <tr>
-                            <td><span class="pest-badge s-bg">S — Әлеуметтік</span></td>
-                            <td>${item.pest.S}</td>
-                        </tr>
-                        <tr>
-                            <td><span class="pest-badge t-bg">T — Технологиялық / Мәдени</span></td>
-                            <td>${item.pest.T}</td>
-                        </tr>
-                    </tbody>
-                </table>
-                <a href="${ytUrl}" target="_blank" rel="noopener noreferrer" class="yt-btn">
-                    ▶ YouTube видеоресурсты ашу
-                </a>
-            </div>
-        `;
-        container.appendChild(div);
-    });
-}
+      <div class="card" style="margin-bottom:1.25rem;">
+        <h3>В бөлімі. Тарихи аргументативті эссе — 25 балл</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Бағалау міндеті</th>
+                <th>Мазмұны және талаптары</th>
+                <th>Макс. балл</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>БМ 1 — Білу және түсіну</strong></td>
+                <td>Нақты тарихи даталар, тұлғалар, терминдер мен фактілерді орынды қолдану</td>
+                <td><strong>10</strong></td>
+              </tr>
+              <tr>
+                <td><strong>БМ 2 — Талдау және аргумент</strong></td>
+                <td>Нақты тезис, PEEL құрылымы, себеп-салдар, қарсы көзқарас және дәлелді қорытынды</td>
+                <td><strong>15</strong></td>
+              </tr>
+              <tr>
+                <td colspan="2"><strong>В бөлімі бойынша барлығы</strong></td>
+                <td><strong>25</strong></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
 
-function toggleTopic(header) {
-    const body = header.nextElementSibling;
-    body.classList.toggle('open');
-}
+      <!-- Балл есептеу калькуляторы -->
+      <div class="card">
+        <h3>🧮 Жиынтық балл калькуляторы (70 балдық шкала)</h3>
+        <div class="calc-grid">
+          <div>
+            <label for="calc-a"><strong>А бөлімі (0–45 балл):</strong></label>
+            <input type="number" id="calc-a" min="0" max="45" value="34" oninput="calculateTotalScore()" />
+          </div>
+          <div>
+            <label for="calc-b"><strong>В бөлімі (0–25 балл):</strong></label>
+            <input type="number" id="calc-b" min="0" max="25" value="19" oninput="calculateTotalScore()" />
+          </div>
+        </div>
+        <div class="calc-result" id="calc-output">
+          Жалпы нәтиже: 53 / 70 балл (75.7%) — Баға деңгейі: «4» (Жақсы)
+        </div>
+      </div>
+    </section>
 
-function filterGrade(grade, btn) {
-    document.querySelectorAll('.grade-btn').forEach(b => b.classList.remove('active'));
-    btn.classList.add('active');
-    renderTopics(grade);
-}
+    <!-- 6. ЭССЕ ШЕБЕРХАНАСЫ -->
+    <section id="essay-workshop" class="page-section">
+      <div class="section-header">
+        <h2>✍️ Эссе шеберханасы (PEEL әдісі және AI тексеру алаңы)</h2>
+        <p>Аргументативті эссе құрылымы, нақты фактілермен жазылған PEEL үлгісі және емтихан таймері бар жаттығу алаңы.</p>
+      </div>
 
-function renderVideos() {
-    const list = document.getElementById('videos-list');
-    list.innerHTML = '';
-    syllabusData.forEach(item => {
-        const ytUrl = "https://www.youtube.com/results?search_query=" + encodeURIComponent(item.ytQuery);
-        const card = document.createElement('div');
-        card.className = 'feature-box';
-        card.style.cursor = 'default';
-        card.innerHTML = `
-            <small style="color: var(--muted); font-weight: 700;">${item.grade}-сынып | ${item.code}</small>
-            <h3 style="margin-top: 4px;">${item.title}</h3>
-            <a href="${ytUrl}" target="_blank" rel="noopener noreferrer" class="yt-btn" style="padding: 8px 14px; font-size: 0.9rem;">
-                ▶ YouTube-тан көру
-            </a>
-        `;
-        list.appendChild(card);
-    });
-}
+      <!-- PEEL әдістемесі -->
+      <div class="card" style="margin-bottom:1.25rem;">
+        <h3>1. PEEL әдісі және байланыстырушы тірек сөздер</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Элемент</th>
+                <th>Мағынасы</th>
+                <th>Бастау үлгісі</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>P — Point (Пікір)</strong></td>
+                <td>Абзацтың негізгі ойын нақты тұжырымдаңыз.</td>
+                <td>«Біріншіден, ... саясаты экономикалық өзгерістерге ықпал етті.»</td>
+              </tr>
+              <tr>
+                <td><strong>E — Evidence (Дәлел)</strong></td>
+                <td>Нақты тарихи дата, тұлға, сан немесе оқиға келтіріңіз.</td>
+                <td>«Мұны 1954 жылы басталған ... оқиғасы дәлелдейді.»</td>
+              </tr>
+              <tr>
+                <td><strong>E — Explain (Түсіндіру)</strong></td>
+                <td>Дәлелдің тезисті қалай қолдайтынын себеп-салдармен талдаңыз.</td>
+                <td>«Бұл ... екенін көрсетеді, себебі ... нәтижесінде ...»</td>
+              </tr>
+              <tr>
+                <td><strong>L — Link (Байланыстыру)</strong></td>
+                <td>Ойды эссе сұрағына қайта байланыстырыңыз.</td>
+                <td>«Демек, бұл дерек ... деген тұжырымды негіздейді.»</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
 
-function evaluateEssayAI() {
-    const text = document.getElementById('essay-input').value.trim();
-    if (text.length < 40) {
-        alert("Эссе мәтіні тым қысқа. Кемінде 3–4 сөйлемнен тұратын ойыңызды жазыңыз.");
-        return;
-    }
+        <div class="research-box" style="margin-top:0.9rem; margin-bottom:0;">
+          <strong>Нақты фактілермен күшейтілген PEEL үлгісі («Тың игеру Қазақстанға оң әсер етті ме?»):</strong><br>
+          <strong>P (Пікір):</strong> Тың игеру саясаты Қазақстанда астық өндіру көлемін күрт арттыруға мүмкіндік берді.<br>
+          <strong>E (Дәлел):</strong> 1954 жылы Н. Хрущевтің бастамасымен Қазақстанның солтүстік облыстарында 25,5 миллион гектар тың және тыңайған жерлер жыртылып, республикаға 640 мыңнан астам механизатор мен маман келді.<br>
+          <strong>E (Түсіндіру):</strong> Нәтижесінде 1956 жылы Қазақстан мемлекетке 1 миллиард пұт астық тапсырып, инфрақұрылым мен жаңа совхоздар бой көтерді; алайда 9 млн гектардан астам жер топырақ эрозиясына ұшырап, қазақ мектептерінің саны азайды.<br>
+          <strong>L (Байланыстыру):</strong> Сондықтан тың игеру экономикалық өсім әкелгенімен, оны экологиялық және демографиялық салдарымен бірге кешенді бағалау қажет.
+        </div>
+      </div>
 
-    const lowerText = text.toLowerCase();
-    const words = text.split(/\s+/).filter(w => w.length > 0);
-    const wordCount = words.length;
+      <!-- Эссе жазу алаңы -->
+      <div class="card">
+        <h3>2. 🤖 Эссе жазу алаңы (Таймер, сөз санағыш және AI тексеру)</h3>
 
-    let bm1 = 2;
-    const yearsMatch = text.match(/\b(19\d{2}|20\d{2})\b/g);
-    if (yearsMatch && yearsMatch.length >= 1) bm1 += 2;
-    if (yearsMatch && yearsMatch.length >= 2) bm1 += 2;
+        <div style="margin-top:0.75rem;">
+          <label for="essay-topic"><strong>Эссе тақырыбын таңдаңыз:</strong></label>
+          <select id="essay-topic" style="width:100%; padding:0.6rem; border-radius:8px; border:1px solid var(--border); background:var(--surface); color:var(--text); margin-top:0.35rem;">
+            <option value="1916">1-нұсқа: 1916 жылғы ұлт-азаттық көтеріліс неліктен бүкілхалықтық сипат алды?</option>
+            <option value="tyn">2-нұсқа: Тың және тыңайған жерлерді игеру саясаты Қазақстанға қалай әсер етті?</option>
+            <option value="astana">3-нұсқа: Астананы көшіру неліктен ұтымды стратегиялық шешім болып табылды?</option>
+            <option value="alash">4-нұсқа: Алаш қозғалысы ХХ ғасыр басындағы қазақ қоғамына қандай ықпал етті?</option>
+            <option value="custom">Өз тақырыбымды енгізу...</option>
+          </select>
+          <input type="text" id="custom-topic-input" placeholder="Өз эссе тақырыбыңызды жазыңыз..." style="display:none; margin-top:0.5rem;" />
+        </div>
 
-    const historicalTerms = [
-        'алаш', 'бөкейхан', 'байтұрсын', 'тың', 'хрущев', 'астана', 'ақмола', 'тәуелсіздік',
-        'көтеріліс', 'патша', 'кеңес', 'реформа', 'экология', 'демография', 'экономика',
-        'стратегия', 'конституция', 'индустрия', 'ұжымдастыру', 'соғыс', 'желтоқсан', 'қонаев', 'тәшенев'
+        <div class="essay-status-bar">
+          <div style="display:flex; align-items:center; gap:0.5rem;">
+            <strong id="timer-display">⏱️ 30:00</strong>
+            <button type="button" class="icon-btn" id="timer-toggle">Бастау</button>
+            <button type="button" class="icon-btn" id="timer-reset">Қайта бастау</button>
+          </div>
+          <div style="display:flex; gap:1rem; font-size:0.9rem;">
+            <span id="word-count">Сөз саны: 0 (ұсынылатын: 150–300)</span>
+            <span id="save-status">Сақталмаған</span>
+          </div>
+        </div>
+
+        <textarea id="essay-input" rows="11" placeholder="Кіріспе (тезис), 3 PEEL аргумент, қарсы пікір («Алайда...») және қорытынды бөлімдерін сақтап эссе жазыңыз..."></textarea>
+
+        <!-- Өзіндік тексеру чек-листі -->
+        <div class="checklist-grid">
+          <label><input type="checkbox" /> 1. Нақты тезис / позиция білдірдім</label>
+          <label><input type="checkbox" /> 2. Нақты дата, тұлға, факт қолдандым</label>
+          <label><input type="checkbox" /> 3. Әр пікірді дәлелмен бекіттім (PEEL)</label>
+          <label><input type="checkbox" /> 4. Себеп-салдарлық талдау жасадым</label>
+          <label><input type="checkbox" /> 5. Қарсы көзқарас / шектеуді бағаладым</label>
+          <label><input type="checkbox" /> 6. Тезиске оралып қорытынды жасадым</label>
+        </div>
+
+        <div style="display:flex; flex-wrap:wrap; gap:0.6rem; margin-top:0.75rem;">
+          <button type="button" class="btn btn-primary" id="check-essay-btn">🔍 AI арқылы тексеру (25 балл)</button>
+          <button type="button" class="btn btn-outline" id="download-essay-btn">💾 .TXT жүктеу</button>
+          <button type="button" class="btn btn-outline" id="clear-draft-btn">🗑️ Тазалау</button>
+        </div>
+
+        <div id="ai-result" class="ai-result-box" style="display:none;">
+          <h4>📊 AI Талдау және Бағалау нәтижесі</h4>
+          <p style="margin:0.4rem 0;">
+            <strong>Жалпы балл:</strong> <span id="score-total">0</span> / 25  | 
+            <strong>БМ 1 (Білу):</strong> <span id="score-bm1">0</span> / 10  | 
+            <strong>БМ 2 (Талдау):</strong> <span id="score-bm2">0</span> / 15
+          </p>
+          <p><strong>💡 Жақсарту бойынша ұсыныстар:</strong></p>
+          <ul id="feedback-list" style="padding-left:1.25rem; margin-top:0.35rem;"></ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 1 БЕТТІК PDF КОНСПЕКТ БАСЫП ШЫҒАРУ АЙМАҒЫ -->
+  <div id="print-sheet-container"></div>
+
+  <script>
+    // Cloudflare Worker прокси сілтемесі (өз сілтемеңізді қойыңыз)
+    const WORKER_URL = "https://history-essay-proxy.YOUR-SUBDOMAIN.workers.dev";
+
+    // 9 және 10-сынып тақырыптарының деректер қоры
+    const TOPICS_DATA = [
+      // 9-СЫНЫП (1905–1945 жж.)
+      {
+        id: "g9-1",
+        grade: 9,
+        num: "9.1",
+        title: "ХХ ғасырдың басындағы Қазақстанның қоғамдық-саяси дамуы (1905–1907 жж.)",
+        question: "1905–1907 жылдардағы оқиғалар қазақ зиялыларының саяси оянуына қалай әсер етті?",
+        facts: ["1905 ж. Қарқаралы петициясы", "Ә. Бөкейхан, А. Байтұрсынұлы", "Мемлекеттік Дума депутаттары", "Столыпин аграрлық реформасы"],
+        pest: {
+          p: "Патша үкіметінің отарлық басқаруды күшейтуі; Қарқаралы петициясы; І және ІІ Мемлекеттік Думаға қазақ депутаттарының сайлануы.",
+          e: "Столыпиннің аграрлық реформасы аясында шаруаларды жаппай қоныстандыру және шұрайлы жерлердің тартып алынуы.",
+          s: "Қазақ шаруаларының жерсіз қалуы; ұлттық зиялы қауымның халық құқығын қорғау жолында топтасуы.",
+          t: "«Қазақ» газетінің (1913 ж.) негізі қалануына жол ашқан баспасөз бен ағартушылық қозғалыстың жандануы."
+        },
+        quiz: [
+          { q: "Қарқаралы петициясы қай жылы қабылданды?", opts: ["1905 ж.", "1911 ж.", "1916 ж."], ans: 0 },
+          { q: "Столыпин реформасының басты салдары қандай болды?", opts: ["Жердің тартып алынуы", "Автономия берілуі", "Салықтың жойылуы"], ans: 0 }
+        ]
+      },
+      {
+        id: "g9-2",
+        grade: 9,
+        num: "9.2",
+        title: "1916 жылғы ұлт-азаттық көтеріліс",
+        question: "1916 жылғы ұлт-азаттық көтеріліс неліктен бүкілхалықтық сипат алды?",
+        facts: ["1916 ж. 25 маусым жарлығы", "Амангелді Иманов, Әліби Жангелдин", "Бекболат Әшекеев, Тоқаш Бокин", "Торғай және Жетісу орталықтары"],
+        pest: {
+          p: "Патшаның 19–43 жас аралығындағы ер-азаматтарды майданның қара жұмысына алу туралы 25 маусым жарлығы; отарлық езгіге қарсылық.",
+          e: "Егін орағы кезінде жұмыс күшінің әкетілуі, мал мен азық-түліктің соғыс қажетіне реквизициялануы.",
+          s: "Бүкіл қазақ даласын қамтыған халық наразылығы; зиялылардың («Қазақ» газеті) бейбіт келісім ұстанымы мен радикалды қанаттың қарулы күресі.",
+          t: "Торғай орталығында сарбаздардың қару-жарақ шеберханаларын ұйымдастыруы және партизандық соғыс тактикасы."
+        },
+        quiz: [
+          { q: "Патша жарлығы қай күні шықты?", opts: ["1916 ж. 25 маусым", "1917 ж. 27 ақпан", "1914 ж. 1 тамыз"], ans: 0 },
+          { q: "Торғай көтерілісшілерінің сардарбегі кім болды?", opts: ["Бекболат Әшекеев", "Амангелді Иманов", "Кейкі батыр"], ans: 1 }
+        ]
+      },
+      {
+        id: "g9-3",
+        grade: 9,
+        num: "9.3",
+        title: "1917 жылғы революциялар және Алаш Орда үкіметі",
+        question: "Алаш зиялылары ұлттық мемлекеттілікті қалпына келтіруде қандай саяси қадамдар жасады?",
+        facts: ["1917 ж. шілде және желтоқсан съездері", "Алаш Орда үкіметі", "Әлихан Бөкейхан", "Түркістан (Қоқан) автономиясы"],
+        pest: {
+          p: "Ақпан және Қазан төңкерістері; қосөкіметтілік; Орынбордағы Жалпықазақ съездері және Алаш автономиясының жариялануы.",
+          e: "Алаш бағдарламасында жерді қазақтың меншігі деп тану, әділ салық жүйесін енгізу ұсыныстары.",
+          s: "Бұратана халықтардың азаматтық теңдігін талап ету; Қоқанда Түркістан автономиясының (М. Шоқай) құрылуы.",
+          t: "Ана тілінде білім беру, ұлттық университет пен ғылымды дамыту бастамалары."
+        },
+        quiz: [
+          { q: "Алаш Орда үкіметінің төрағасы кім болып сайланды?", opts: ["Ахмет Байтұрсынұлы", "Әлихан Бөкейхан", "Мұстафа Шоқай"], ans: 1 },
+          { q: "Түркістан автономиясы қай қалада жарияланды?", opts: ["Орынбор", "Қоқан", "Семей"], ans: 1 }
+        ]
+      },
+      {
+        id: "g9-4",
+        grade: 9,
+        num: "9.4",
+        title: "Индустрияландыру, ұжымдастыру және 1931–1933 жж. ашаршылық",
+        question: "Кеңестік жаңғырту саясаты Қазақстан экономикасы мен демографиясына қандай зардап әкелді?",
+        facts: ["Ф. Голощекин «Кіші Қазан»", "Түрксіб теміржолы (1927–1930)", "1931–1933 жж. ашаршылық", "«Бесеудің хаты»"],
+        pest: {
+          p: "Тоталитарлық жүйенің орнауы; Ф. Голощекиннің «Кіші Қазан» бағыты; байларды тәркілеу (1928 ж.).",
+          e: "Шикізаттық бағыттағы индустрияландыру (Түрксіб, Қарағанды, Балқаш); күштеп ұжымдастыру және ет дайындау науқаны.",
+          s: "Дәстүрлі көшпелі шаруашылықтың күйреуі; 1931–1933 жж. 1,5–2 млн-ға жуық адамның қаза табуы және шетелге босуы.",
+          t: "Өнеркәсіп орындары мен теміржол желілерінің салынуы, бірақ жұмысшылардың басым бөлігінің сырттан әкелінуі."
+        },
+        quiz: [
+          { q: "Түрксіб теміржолы қай жылдары салынды?", opts: ["1927–1930 жж.", "1935–1938 жж.", "1921–1924 жж."], ans: 0 },
+          { q: "«Кіші Қазан» идеясының авторы кім?", opts: ["Т. Рысқұлов", "Ф. Голощекин", "С. Сәдуақасов"], ans: 1 }
+        ]
+      },
+      {
+        id: "g9-5",
+        grade: 9,
+        num: "9.5",
+        title: "Қазақстан Ұлы Отан соғысы жылдарында (1941–1945 жж.)",
+        question: "Қазақстандықтардың Ұлы Отан соғысындағы жеңіске қосқан үлесі қандай?",
+        facts: ["316-атқыштар дивизиясы (И. Панфилов)", "Б. Момышұлы, Ә. Молдағұлова, М. Мәметова", "Т. Бигелдинов, Р. Қошқарбаев", "Эвакуацияланған 220 зауыт"],
+        pest: {
+          p: "Ел экономикасы мен басқару жүйесінің соғыс жағдайына көшірілуі; 1,2 млн-нан астам қазақстандықтың майданға аттануы.",
+          e: "Қазақстанға 220 зауыт пен фабриканың көшірілуі; Одақтағы қорғасынның 85%-ы, оқтың 9/10 бөлігінің өндірілуі.",
+          s: "Тыл еңбеккерлерінің жанқиярлығы; 500-ге жуық қазақстандықтың Кеңес Одағы Батыры атануы.",
+          t: "Қазақстан Ғылым академиясының құрылуына негіз болған ғылыми-зерттеу институттарының эвакуациялануы (Қ. Сәтбаев)."
+        },
+        quiz: [
+          { q: "Рейхстагқа алғашқылардың бірі болып жеңіс туын тіккен қазақстандық батыр?", opts: ["Талғат Бигелдинов", "Рақымжан Қошқарбаев", "Бауыржан Момышұлы"], ans: 1 },
+          { q: "Соғыс жылдарында Қазақстанға неше зауыт пен фабрика көшірілді?", opts: ["220", "85", "450"], ans: 0 }
+        ]
+      },
+
+      // 10-СЫНЫП (1946 ж. – бүгінгі күн)
+      {
+        id: "g10-1",
+        grade: 10,
+        num: "10.1",
+        title: "Соғыстан кейінгі Қазақстан және Семей ядролық полигоны",
+        question: "1946–1953 жылдардағы саяси-экономикалық жағдай Қазақстан қоғамына қалай әсер етті?",
+        facts: ["1949 ж. 29 тамыз — алғашқы ядролық сынақ", "Семей ядролық полигоны", "«Бекмаханов ісі» (1952 ж.)", "Карточкалық жүйенің жойылуы (1947 ж.)"],
+        pest: {
+          p: "Сталиндік идеологиялық қысымның жалғасуы; тарихшы Е. Бекмахановтың 25 жылға сотталуы; 1947 ж. алғашқы ядролық сынақ алаңының құрылуы.",
+          e: "Халық шаруашылығын қалпына келтіру; ауыр өнеркәсіптің басым дамуы, ауыл шаруашылығының артта қалуы.",
+          s: "1949 ж. 29 тамызда Семей полигонында алғашқы атом бомбасының жарылуы және халық денсаулығына ауыр зардаптар.",
+          t: "Қазақ КСР Ғылым академиясының (1946 ж. 1 маусым, тұңғыш президенті Қ. Сәтбаев) ашылуы."
+        },
+        quiz: [
+          { q: "Қазақ КСР Ғылым академиясы қай жылы ашылды?", opts: ["1946 ж.", "1954 ж.", "1949 ж."], ans: 0 },
+          { q: "Семей полигонында алғашқы ядролық сынақ қашан өтті?", opts: ["1949 ж. 29 тамыз", "1953 ж. 12 тамыз", "1947 ж. 9 мамыр"], ans: 0 }
+        ]
+      },
+      {
+        id: "g10-2",
+        grade: 10,
+        num: "10.2",
+        title: "Тың және тыңайған жерлерді игеру саясаты (1954–1960 жж.)",
+        question: "Тың және тыңайған жерлерді игеру саясаты Қазақстанға қалай әсер етті?",
+        facts: ["1954 ж. ақпан пленумы", "25,5 млн га жер жыртылды", "1956 ж. — 1 млрд пұт астық", "Демографиялық өзгеріс (қазақ үлесі 30%)"],
+        pest: {
+          p: "КОКП ОК-нің азық-түлік мәселесін экстенсивті жолмен шешу туралы шешімі; Ж. Шаяхметовтің қызметтен шеттетілуі.",
+          e: "25,5 млн гектар тың жерлердің жыртылуы; жаңа совхоздар, жолдар мен элеваторлардың салынуы.",
+          s: "Көші-қон ағыны нәтижесінде 1959 ж. санақта қазақтардың өз жеріндегі үлесінің 30%-ға дейін төмендеуі; 700-ге жуық қазақ мектебінің жабылуы.",
+          t: "Ауыл шаруашылығы техникасының көбеюі, бірақ топырақ эрозиясы мен 9 млн га жердің құнарсыздануы."
+        },
+        quiz: [
+          { q: "Қазақстанда қанша миллион гектар тың жер жыртылды?", opts: ["10,5 млн га", "25,5 млн га", "40 млн га"], ans: 1 },
+          { q: "1959 жылғы санақ бойынша қазақтардың республикадағы үлесі қанша болды?", opts: ["30%", "52%", "45%"], ans: 0 }
+        ]
+      },
+      {
+        id: "g10-3",
+        grade: 10,
+        num: "10.3",
+        title: "1986 жылғы Желтоқсан оқиғасы және Қайта құру кезеңі",
+        question: "1986 жылғы Желтоқсан оқиғасының тарихи маңызы неде?",
+        facts: ["1986 ж. 16–18 желтоқсан", "Д. Қонаев, Г. Колбин", "Қ. Рысқұлбеков, Л. Асанова", "1989 ж. «Невада-Семей» қозғалысы"],
+        pest: {
+          p: "Мәскеудің республика халқының пікірін елемей, Д. Қонаевтың орнына Г. Колбинді тағайындауы; жастардың бейбіт шеруі.",
+          e: "1970–1980 жж. тоқырау, шикізаттық тәуелділік және тауар тапшылығы.",
+          s: "Қазақ жастарының ұлттық санасының оянуы; әкімшілік-күштік жүйенің қуғын-сүргіні; «Невада-Семей» (О. Сүлейменов) қозғалысының құрылуы.",
+          t: "Жариялылық пен баспасөз еркіндігінің кеңеюі; Алаш қайраткерлерінің ақталуы (1988 ж.)."
+        },
+        quiz: [
+          { q: "«Невада-Семей» антиядролық қозғалысы қай жылы құрылды?", opts: ["1986 ж.", "1989 ж.", "1991 ж."], ans: 1 },
+          { q: "Алаш қайраткерлері ресми түрде қай жылы ақталды?", opts: ["1988 ж.", "1991 ж.", "1985 ж."], ans: 0 }
+        ]
+      },
+      {
+        id: "g10-4",
+        grade: 10,
+        num: "10.4",
+        title: "Қазақстан Республикасы Тәуелсіздігінің жариялануы және Астананы көшіру",
+        question: "Астананы көшіру неліктен ұтымды стратегиялық шешім болып табылды?",
+        facts: ["1991 ж. 16 желтоқсан", "1992 ж. 2 наурыз — БҰҰ мүшелігі", "1993 ж. 15 қараша — Ұлттық валюта Теңге", "1995 ж. 30 тамыз — Конституция", "1997–1998 жж. — Астананы көшіру"],
+        pest: {
+          p: "Мемлекеттік тәуелсіздік туралы Конституциялық заң (1991 ж. 16 желтоқсан); геосаяси орталықта жаңа елорданың қалыптасуы.",
+          e: "Нарықтық экономикаға көшу, ұлттық валюта — теңгенің енгізілуі; елдің орталық-солтүстік аймақтарының экономикалық серпіні.",
+          s: "Ішкі көші-қонның жандануы, заманауи инфрақұрылым мен жаңа жұмыс орындарының ашылуы.",
+          t: "Еуразиялық көлік-логистикалық тораптың дамуы және сәулет-құрылыс технологияларының енгізілуі."
+        },
+        quiz: [
+          { q: "Ұлттық валюта — Теңге қай күні айналымға енгізілді?", opts: ["1993 ж. 15 қараша", "1992 ж. 4 маусым", "1995 ж. 30 тамыз"], ans: 0 },
+          { q: "Қазақстан БҰҰ-ға қай жылы мүше болды?", opts: ["1991 ж.", "1992 ж.", "1994 ж."], ans: 1 }
+        ]
+      }
     ];
-    let termHits = 0;
-    historicalTerms.forEach(term => { if (lowerText.includes(term)) termHits++; });
-    bm1 += Math.min(4, termHits);
-    bm1 = Math.min(10, bm1);
 
-    let bm2 = 2;
-    const argWords = ['біріншіден', 'екіншіден', 'үшіншіден', 'мәселен', 'дәлел'];
-    const analysisWords = ['себебі', 'нәтижесінде', 'көрсетеді', 'байқауға болады', 'ықпал етті', 'әсер етті'];
-    const counterWords = ['алайда', 'дегенмен', 'екінші жағынан'];
-    const conclusionWords = ['қорыта айтқанда', 'сондықтан', 'демек', 'түйіндей келе'];
-
-    if (argWords.some(w => lowerText.includes(w))) bm2 += 3;
-    if (analysisWords.some(w => lowerText.includes(w))) bm2 += 3;
-    if (counterWords.some(w => lowerText.includes(w))) bm2 += 2;
-    if (conclusionWords.some(w => lowerText.includes(w))) bm2 += 2;
-
-    if (wordCount >= 80) bm2 += 2;
-    if (wordCount >= 140) bm2 += 1;
-    bm2 = Math.min(15, bm2);
-
-    const total = bm1 + bm2;
-
-    document.getElementById('bm1-score').innerText = bm1;
-    document.getElementById('bm2-score').innerText = bm2;
-    document.getElementById('total-score').innerText = total;
-
-    const feedbackDiv = document.getElementById('ai-feedback');
-    feedbackDiv.innerHTML = `
-        <p><strong>Мәтін көлемі:</strong> ${wordCount} сөз.</p>
-        <p><strong>БМ 1 (Тарихи білім):</strong> ${bm1 >= 7 ? 'Тарихи фактілер, терминдер мен даталар орынды қолданылған.' : 'Нақты тарихи даталар мен тұлғалар есімдерін көбірек қосу қажет.'}</p>
-        <p><strong>БМ 2 (Талдау және PEEL):</strong> ${bm2 >= 11 ? 'Аргументтер жүйелі, себеп-салдарлық байланыс пен қорытынды жақсы сақталған.' : 'PEEL құрылымын (Пікір → Дәлел → Түсіндіру → Байланыс) толық қолдану керек.'}</p>
-    `;
-
-    const recs = [];
-    if (!yearsMatch || yearsMatch.length < 2) recs.push("Кемінде 2 нақты тарихи дата (жыл) енгізіңіз.");
-    if (termHits < 3) recs.push("Тақырыпқа қатысты тарихи тұлғалар мен терминдерді көбірек қолданыңыз.");
-    if (!argWords.some(w => lowerText.includes(w))) recs.push("Аргументтерді бастау үшін «Біріншіден...», «Екіншіден...», «Бұған дәлел...» тіркестерін қосыңыз.");
-    if (!analysisWords.some(w => lowerText.includes(w))) recs.push("Талдау бөлімін күшейту үшін «Себебі...», «Нәтижесінде...», «Бұл ... көрсетеді» сөздерін пайдаланыңыз.");
-    if (!counterWords.some(w => lowerText.includes(w))) recs.push("Сыни бағалау үшін «Алайда...» немесе «Дегенмен...» арқылы қарсы көзқарас/шектеу қосыңыз.");
-    if (!conclusionWords.some(w => lowerText.includes(w))) recs.push("Соңында «Қорыта айтқанда...» деп тезиске оралып, 1–2 ұсыныс жазыңыз.");
-    if (wordCount < 100) recs.push("Эссе көлемін 120–180 сөзге дейін кеңейтіп, әр абзацты толық ашыңыз.");
-
-    if (recs.length === 0) {
-        recs.push("Өте жақсы жұмыс! Барлық PEEL элементтері мен тарихи фактілер жоғары деңгейде қамтылған.");
+    // Прогресс күйі (localStorage)
+    const PROGRESS_KEY = "qh_completed_topics_v1";
+    function getCompletedTopics() {
+      try {
+        return JSON.parse(localStorage.getItem(PROGRESS_KEY)) || [];
+      } catch {
+        return [];
+      }
     }
 
-    const recList = document.getElementById('ai-recommendations');
-    recList.innerHTML = recs.map(r => `<li>${r}</li>`).join('');
+    function toggleTopicComplete(topicId) {
+      const list = getCompletedTopics();
+      const idx = list.indexOf(topicId);
+      if (idx === -1) {
+        list.push(topicId);
+      } else {
+        list.splice(idx, 1);
+      }
+      localStorage.setItem(PROGRESS_KEY, JSON.stringify(list));
+      renderAllTopics();
+      updateProgressBar();
+    }
 
-    document.getElementById('ai-output').style.display = 'block';
-}
+    function updateProgressBar() {
+      const completed = getCompletedTopics();
+      const total = TOPICS_DATA.length;
+      const doneCount = TOPICS_DATA.filter(t => completed.includes(t.id)).length;
+      const pct = total ? Math.round((doneCount / total) * 100) : 0;
 
-document.addEventListener('DOMContentLoaded', () => {
-    renderTopics('9');
-    renderVideos();
-});
-</script>
+      document.getElementById("progress-text").textContent =
+        `Меңгерілді: ${doneCount} / ${total} тақырып (${pct}%)`;
+      document.getElementById("progress-fill").style.width = `${pct}%`;
+    }
 
+    // Тақырыптарды экранға шығару (9 және 10 сынып)
+    function renderGradeTopics(grade, containerId, searchId, filterId) {
+      const container = document.getElementById(containerId);
+      const query = document.getElementById(searchId).value.trim().toLowerCase();
+      const statusFilter = document.getElementById(filterId).value;
+      const completed = getCompletedTopics();
+
+      const filtered = TOPICS_DATA.filter(t => {
+        if (t.grade !== grade) return false;
+        const isDone = completed.includes(t.id);
+        if (statusFilter === "done" && !isDone) return false;
+        if (statusFilter === "todo" && isDone) return false;
+        if (!query) return true;
+
+        const haystack = [
+          t.title,
+          t.question,
+          ...t.facts,
+          t.pest.p,
+          t.pest.e,
+          t.pest.s,
+          t.pest.t
+        ].join(" ").toLowerCase();
+        return haystack.includes(query);
+      });
+
+      if (filtered.length === 0) {
+        container.innerHTML = `<div class="card"><p>Сұраныс бойынша тақырып табылмады.</p></div>`;
+        return;
+      }
+
+      container.innerHTML = filtered.map(topic => {
+        const isDone = completed.includes(topic.id);
+        return `
+          <article class="topic-item ${isDone ? "completed" : ""}" id="card-${topic.id}">
+            <div class="topic-header" onclick="toggleAccordion('${topic.id}')">
+              <div class="topic-title-wrap">
+                <span class="topic-num">${topic.num}</span>
+                <strong>${topic.title}</strong>
+              </div>
+              <span style="font-size:0.88rem; font-weight:600; color:${isDone ? "var(--success)" : "var(--text-muted)"};">
+                ${isDone ? "✓ Меңгерілді" : "Ашу ▼"}
+              </span>
+            </div>
+
+            <div class="topic-body">
+              <div class="research-box">
+                <strong>🔎 Зерттеу сұрағы:</strong> ${topic.question}
+              </div>
+
+              <div class="facts-chips">
+                ${topic.facts.map(f => `<span class="fact-chip">📌 ${f}</span>`).join("")}
+              </div>
+
+              <h4>PEST талдау кестесі</h4>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th style="width:22%;">Фактор</th>
+                      <th>Тарихи мазмұны және салдары</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr><td><strong>P — Саяси</strong></td><td>${topic.pest.p}</td></tr>
+                    <tr><td><strong>E — Экономикалық</strong></td><td>${topic.pest.e}</td></tr>
+                    <tr><td><strong>S — Әлеуметтік</strong></td><td>${topic.pest.s}</td></tr>
+                    <tr><td><strong>T — Технологиялық/Мәдени</strong></td><td>${topic.pest.t}</td></tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <div class="quiz-box">
+                <strong>⚡ Бекіту блиц-тесті:</strong>
+                ${topic.quiz.map((item, qIdx) => `
+                  <div class="quiz-q">
+                    <div>${qIdx + 1}. ${item.q}</div>
+                    <div class="quiz-options">
+                      ${item.opts.map((opt, oIdx) => `
+                        <button type="button" class="quiz-opt" onclick="checkQuizOption(this, ${oIdx === item.ans})">${opt}</button>
+                      `).join("")}
+                    </div>
+                  </div>
+                `).join("")}
+              </div>
+
+              <div class="topic-footer-actions">
+                <button type="button" class="btn ${isDone ? "btn-success" : "btn-outline"}" onclick="toggleTopicComplete('${topic.id}')">
+                  ${isDone ? "✓ Меңгерілді (алып тастау)" : "✓ Меңгердім деп белгілеу"}
+                </button>
+                <button type="button" class="btn btn-primary" onclick="printOnePageSummary('${topic.id}')">
+                  📄 1 беттік PDF конспект
+                </button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function renderAllTopics() {
+      renderGradeTopics(9, "topics-list-9", "search-9", "status-filter-9");
+      renderGradeTopics(10, "topics-list-10", "search-10", "status-filter-10");
+    }
+
+    function toggleAccordion(topicId) {
+      const el = document.getElementById(`card-${topicId}`);
+      if (el) el.classList.toggle("open");
+    }
+
+    function checkQuizOption(btn, isCorrect) {
+      const parent = btn.parentElement;
+      parent.querySelectorAll(".quiz-opt").forEach(b => {
+        b.classList.remove("correct", "wrong");
+      });
+      btn.classList.add(isCorrect ? "correct" : "wrong");
+    }
+
+    // 1 беттік PDF конспект генерациясы және басып шығару
+    function printOnePageSummary(topicId) {
+      const topic = TOPICS_DATA.find(t => t.id === topicId);
+      if (!topic) return;
+
+      const printBox = document.getElementById("print-sheet-container");
+      printBox.innerHTML = `
+        <div style="border: 2px solid #1e3a8a; padding: 16px; border-radius: 8px; font-family: Arial, sans-serif;">
+          <div style="display:flex; justify-content:space-between; border-bottom:1px solid #cbd5e1; padding-bottom:8px; margin-bottom:10px;">
+            <strong>Қазақстан тарихы (${topic.grade}-сынып) | 1 беттік тірек конспект</strong>
+            <span>Тақырып № ${topic.num}</span>
+          </div>
+          <h2 style="font-size:15pt; margin-bottom:8px; color:#1e3a8a;">${topic.title}</h2>
+          <p style="background:#f1f5f9; padding:8px; border-radius:6px; margin-bottom:10px;">
+            <strong>Зерттеу сұрағы:</strong> ${topic.question}
+          </p>
+          <p style="margin-bottom:10px;">
+            <strong>Негізгі даталар мен тұлғалар:</strong> ${topic.facts.join(" • ")}
+          </p>
+          <table style="width:100%; border-collapse:collapse; margin-bottom:12px; font-size:10pt;">
+            <tr>
+              <th style="border:1px solid #94a3b8; padding:6px; background:#f8fafc; width:24%;">PEST факторы</th>
+              <th style="border:1px solid #94a3b8; padding:6px; background:#f8fafc;">Негізгі мазмұны мен талдау</th>
+            </tr>
+            <tr><td style="border:1px solid #94a3b8; padding:6px;"><strong>P (Саяси)</strong></td><td style="border:1px solid #94a3b8; padding:6px;">${topic.pest.p}</td></tr>
+            <tr><td style="border:1px solid #94a3b8; padding:6px;"><strong>E (Экономикалық)</strong></td><td style="border:1px solid #94a3b8; padding:6px;">${topic.pest.e}</td></tr>
+            <tr><td style="border:1px solid #94a3b8; padding:6px;"><strong>S (Әлеуметтік)</strong></td><td style="border:1px solid #94a3b8; padding:6px;">${topic.pest.s}</td></tr>
+            <tr><td style="border:1px solid #94a3b8; padding:6px;"><strong>T (Технологиялық)</strong></td><td style="border:1px solid #94a3b8; padding:6px;">${topic.pest.t}</td></tr>
+          </table>
+          <div style="border-top:1px dashed #94a3b8; padding-top:8px; font-size:9.5pt;">
+            <strong>Эссе үшін PEEL түйіні:</strong> Пікір (Point) → Нақты дата/факт (Evidence) → Себеп-салдар (Explain) → Зерттеу сұрағына байланыс (Link).
+          </div>
+        </div>
+      `;
+      window.print();
+    }
+
+    // Дереккөз үлгі жауабын ашу/жабу
+    function toggleModelAnswer(id) {
+      const el = document.getElementById(id);
+      el.style.display = el.style.display === "block" ? "none" : "block";
+    }
+
+    // 70 балдық калькулятор
+    function calculateTotalScore() {
+      const a = Math.min(45, Math.max(0, Number(document.getElementById("calc-a").value) || 0));
+      const b = Math.min(25, Math.max(0, Number(document.getElementById("calc-b").value) || 0));
+      const total = a + b;
+      const pct = ((total / 70) * 100).toFixed(1);
+
+      let gradeLabel = "«2» (Қанағаттанарлықсыз)";
+      if (pct >= 85) gradeLabel = "«5» (Өте жақсы)";
+      else if (pct >= 65) gradeLabel = "«4» (Жақсы)";
+      else if (pct >= 40) gradeLabel = "«3» (Қанағаттанарлық)";
+
+      document.getElementById("calc-output").textContent =
+        `Жалпы нәтиже: ${total} / 70 балл (${pct}%) — Баға деңгейі: ${gradeLabel}`;
+    }
+
+    // Эссе алаңы: сөз санағыш, автосақтау, таймер, AI тексеру
+    const topicSelect = document.getElementById("essay-topic");
+    const customTopicInput = document.getElementById("custom-topic-input");
+    const essayInput = document.getElementById("essay-input");
+    const wordCountEl = document.getElementById("word-count");
+    const saveStatusEl = document.getElementById("save-status");
+    const timerDisplay = document.getElementById("timer-display");
+    const timerToggleBtn = document.getElementById("timer-toggle");
+    const timerResetBtn = document.getElementById("timer-reset");
+
+    function updateWordCount() {
+      const text = essayInput.value.trim();
+      const words = text ? text.split(/\s+/).length : 0;
+      wordCountEl.textContent = `Сөз саны: ${words} (ұсынылатын: 150–300)`;
+      wordCountEl.style.color = words >= 150 ? "var(--success)" : "inherit";
+    }
+
+    let saveTimeout;
+    function getDraftKey() {
+      return `qh_essay_draft_${topicSelect.value}`;
+    }
+
+    function loadDraft() {
+      customTopicInput.style.display = topicSelect.value === "custom" ? "block" : "none";
+      const saved = localStorage.getItem(getDraftKey()) || "";
+      essayInput.value = saved;
+      updateWordCount();
+      saveStatusEl.textContent = saved ? "Шимай жүктелді" : "Жаңа парақ";
+    }
+
+    essayInput.addEventListener("input", () => {
+      updateWordCount();
+      saveStatusEl.textContent = "Сақталуда...";
+      clearTimeout(saveTimeout);
+      saveTimeout = setTimeout(() => {
+        localStorage.setItem(getDraftKey(), essayInput.value);
+        const now = new Date().toLocaleTimeString("kk-KZ", { hour: "2-digit", minute: "2-digit" });
+        saveStatusEl.textContent = `Сақталды (${now})`;
+      }, 450);
+    });
+
+    topicSelect.addEventListener("change", loadDraft);
+
+    // 30 минуттық таймер
+    const EXAM_SECONDS = 30 * 60;
+    let remainingSeconds = EXAM_SECONDS;
+    let timerInterval = null;
+
+    function renderTimer() {
+      const mins = String(Math.floor(remainingSeconds / 60)).padStart(2, "0");
+      const secs = String(remainingSeconds % 60).padStart(2, "0");
+      timerDisplay.textContent = `⏱️ ${mins}:${secs}`;
+      timerDisplay.style.color = remainingSeconds <= 300 ? "var(--danger)" : "inherit";
+    }
+
+    timerToggleBtn.addEventListener("click", () => {
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+        timerToggleBtn.textContent = "Жалғастыру";
+        return;
+      }
+      timerToggleBtn.textContent = "Кідірту";
+      timerInterval = setInterval(() => {
+        if (remainingSeconds <= 1) {
+          clearInterval(timerInterval);
+          timerInterval = null;
+          remainingSeconds = 0;
+          renderTimer();
+          timerToggleBtn.textContent = "Бастау";
+          alert("Уақыт аяқталды!");
+          return;
+        }
+        remainingSeconds--;
+        renderTimer();
+      }, 1000);
+    });
+
+    timerResetBtn.addEventListener("click", () => {
+      clearInterval(timerInterval);
+      timerInterval = null;
+      remainingSeconds = EXAM_SECONDS;
+      timerToggleBtn.textContent = "Бастау";
+      renderTimer();
+    });
+
+    // AI тексеру (Cloudflare Worker прокси арқылы)
+    document.getElementById("check-essay-btn").addEventListener("click", async () => {
+      const essay = essayInput.value.trim();
+      const words = essay ? essay.split(/\s+/).length : 0;
+      const topicText = topicSelect.value === "custom"
+        ? (customTopicInput.value.trim() || "Еркін тақырып")
+        : topicSelect.options[topicSelect.selectedIndex].text;
+
+      if (words < 25) {
+        alert("Тексеру үшін кемінде 25 сөз жазыңыз.");
+        return;
+      }
+
+      const btn = document.getElementById("check-essay-btn");
+      btn.disabled = true;
+      btn.textContent = "⏳ Талдау жүріп жатыр...";
+
+      try {
+        const res = await fetch(WORKER_URL, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ topic: topicText, essay })
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || "Сервер қатесі");
+
+        showAiResult(data.bm1, data.bm2, data.suggestions);
+      } catch (err) {
+        // Егер прокси әлі қосылмаған болса, құрылымдық алдын ала талдау көрсетеді
+        const hasDates = /\b19\d{2}\b|\b20\d{2}\b/.test(essay);
+        const hasCounter = /алайда|дегенмен|екінші жағынан/i.test(essay);
+        const hasConclusion = /қорыта айтқанда|сондықтан|түйіндей келе/i.test(essay);
+
+        const bm1 = Math.min(10, (hasDates ? 5 : 2) + (words >= 150 ? 4 : 2));
+        const bm2 = Math.min(15, (hasCounter ? 5 : 2) + (hasConclusion ? 4 : 2) + (words >= 150 ? 5 : 2));
+        const tips = [];
+        if (!hasDates) tips.push("БМ 1: Нақты тарихи жылдар мен даталарды қосыңыз.");
+        if (!hasCounter) tips.push("БМ 2: Қарсы пікірді («Алайда...», «Дегенмен...») енгізіңіз.");
+        if (!hasConclusion) tips.push("БМ 2: Соңында тезиске оралып, «Қорыта айтқанда...» деп түйіндеңіз.");
+        if (words < 150) tips.push(`Сөз саны (${words}) жеткіліксіз — кемінде 150–250 сөзге жеткізіңіз.`);
+        if (tips.length === 0) tips.push("Құрылымы жақсы сақталған! Толық AI сараптама үшін WORKER_URL проксиін қосыңыз.");
+
+        showAiResult(bm1, bm2, tips);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "🔍 AI арқылы тексеру (25 балл)";
+      }
+    });
+
+    function showAiResult(bm1, bm2, suggestions) {
+      document.getElementById("score-bm1").textContent = bm1;
+      document.getElementById("score-bm2").textContent = bm2;
+      document.getElementById("score-total").textContent = bm1 + bm2;
+
+      const list = document.getElementById("feedback-list");
+      list.innerHTML = "";
+      suggestions.forEach(tip => {
+        const li = document.createElement("li");
+        li.textContent = tip;
+        list.appendChild(li);
+      });
+
+      const box = document.getElementById("ai-result");
+      box.style.display = "block";
+      box.scrollIntoView({ behavior: "smooth" });
+    }
+
+    // .TXT файл ретінде жүктеу
+    document.getElementById("download-essay-btn").addEventListener("click", () => {
+      const text = essayInput.value.trim();
+      if (!text) {
+        alert("Алдымен эссе мәтінін жазыңыз.");
+        return;
+      }
+      const blob = new Blob([text], { type: "text/plain;charset=utf-8" });
+      const link = document.createElement("a");
+      link.href = URL.createObjectURL(blob);
+      link.download = `esse_${topicSelect.value}.txt`;
+      link.click();
+    });
+
+    document.getElementById("clear-draft-btn").addEventListener("click", () => {
+      if (confirm("Эссе мәтінін өшіруге сенімдісіз бе?")) {
+        essayInput.value = "";
+        localStorage.removeItem(getDraftKey());
+        updateWordCount();
+        saveStatusEl.textContent = "Тазаланды";
+      }
+    });
+
+    // Іздеу және сүзгі оқиғалары
+    ["search-9", "status-filter-9", "search-10", "status-filter-10"].forEach(id => {
+      document.getElementById(id).addEventListener("input", renderAllTopics);
+      document.getElementById(id).addEventListener("change", renderAllTopics);
+    });
+
+    // Түнгі режим және мобильді мәзір
+    const themeBtn = document.getElementById("theme-toggle");
+    themeBtn.addEventListener("click", () => {
+      const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+      document.documentElement.setAttribute("data-theme", isDark ? "light" : "dark");
+      themeBtn.textContent = isDark ? "🌙" : "☀️";
+      localStorage.setItem("qh_theme", isDark ? "light" : "dark");
+    });
+
+    if (localStorage.getItem("qh_theme") === "dark") {
+      document.documentElement.setAttribute("data-theme", "dark");
+      themeBtn.textContent = "☀️";
+    }
+
+    const menuToggle = document.getElementById("menu-toggle");
+    const navLinks = document.getElementById("nav-links");
+    menuToggle.addEventListener("click", () => navLinks.classList.toggle("show"));
+    navLinks.querySelectorAll("a").forEach(link => {
+      link.addEventListener("click", () => {
+        navLinks.querySelectorAll("a").forEach(a => a.classList.remove("active"));
+        link.classList.add("active");
+        navLinks.classList.remove("show");
+      });
+    });
+
+    // Бастапқы жүктеу
+    renderAllTopics();
+    updateProgressBar();
+    loadDraft();
+    renderTimer();
+  </script>
 </body>
 </html>
