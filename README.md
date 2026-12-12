@@ -1,1 +1,1 @@
-# Qazaqstan-history-9-10
+# Histort of Kazakhstan-9-10
