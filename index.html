@@ -136,6 +136,11 @@
       font-weight: 600;
     }
 
+    .icon-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
     .menu-toggle { display: none; }
 
     main {
@@ -201,7 +206,6 @@
     .btn-outline { background: var(--surface); border-color: var(--border); color: var(--text); }
     .btn-outline:hover { border-color: var(--primary); color: var(--primary); }
     .btn-success { background: var(--success); color: #ffffff; }
-    .btn-danger-outline { background: var(--surface); border-color: #fca5a5; color: var(--danger); }
 
     .progress-card {
       background: var(--surface);
@@ -376,7 +380,6 @@
     .quiz-opt.correct { background: var(--success-soft); border-color: var(--success); color: var(--success); font-weight: 700; }
     .quiz-opt.wrong { background: #fee2e2; border-color: var(--danger); color: var(--danger); }
 
-    /* Әр тақырыптан соң видео ролик блогы */
     .video-section-box {
       margin-top: 1.1rem;
       padding: 1rem;
@@ -500,6 +503,7 @@
     }
 
     .ai-result-box {
+      display: none;
       margin-top: 1.15rem;
       padding: 1.15rem;
       border-radius: 10px;
@@ -555,8 +559,8 @@
         <li>
           <a href="#topics">Тақырыптар ▾</a>
           <ul class="dropdown-menu">
-            <li><a href="#topics" onclick="selectGradeTab(9)"> Қазақстан тарихы 9 сынып</a></li>
-            <li><a href="#topics" onclick="selectGradeTab(10)"> Қазақстан тарихы 10 сынып</a></li>
+            <li><a href="#topics" onclick="selectGradeTab(9)">📘 Қазақстан тарихы 9 сынып</a></li>
+            <li><a href="#topics" onclick="selectGradeTab(10)">📙 Қазақстан тарихы 10 сынып</a></li>
           </ul>
         </li>
         <li><a href="#sources-guide">Дереккөздермен жұмыс істеуде нұсқаулық</a></li>
@@ -632,11 +636,11 @@
 
       <div class="grade-tabs">
         <button type="button" class="grade-tab-btn active" id="tab-grade-9" onclick="selectGradeTab(9)">
-          <strong> Қазақстан тарихы 9 сынып</strong>
+          <strong>📘 Қазақстан тарихы 9 сынып</strong>
           <span id="tab-sub-9">1905–1945 жж. • 27 тақырып</span>
         </button>
         <button type="button" class="grade-tab-btn" id="tab-grade-10" onclick="selectGradeTab(10)">
-          <strong> Қазақстан тарихы 10 сынып</strong>
+          <strong>📙 Қазақстан тарихы 10 сынып</strong>
           <span id="tab-sub-10">1946 ж. – бүгін • 27 тақырып</span>
         </button>
       </div>
@@ -924,13 +928,69 @@
 
         <div style="display:flex; flex-wrap:wrap; gap:0.6rem; margin-top:0.75rem;">
           <button type="button" class="btn btn-primary" id="check-essay-btn">🔍 AI арқылы тексеру (25 балл)</button>
-          <button type="button" class="btn btn-outline" id="download-essay-btn">💾 .pdf </button>
+          <button type="button" class="btn btn-outline" id="download-pdf-btn">📄 PDF жүктеу</button>
+          <button type="button" class="btn btn-outline" id="download-essay-btn">💾 .TXT жүктеу</button>
           <button type="button" class="btn btn-outline" id="clear-draft-btn">🗑️ Тазалау</button>
         </div>
 
-        <div id="ai-result" class="ai-result-box" style="display:none;">
+        <div id="ai-result" class="ai-result-box">
           <h4>📊 AI Талдау және Бағалау нәтижесі</h4>
           <p style="margin:0.4rem 0;">
-            <strong>Жалпы балл:</strong> <span id="score-total">0</span> / 25  | 
-            <strong>БМ 1 (Білу):</strong> <span id="score-bm1">0</span> / 10  | 
-            <strong>БМ 2 (Талдау):</strong> <span id="
+            <strong>Жалпы балл:</strong> <span id="score-total">0</span> / 25  | 
+            <strong>БМ 1 (Білу):</strong> <span id="score-bm1">0</span> / 10  | 
+            <strong>БМ 2 (Талдау):</strong> <span id="score-bm2">0</span> / 15
+          </p>
+          <p><strong>💡 Жақсарту бойынша ұсыныстар:</strong></p>
+          <ul id="feedback-list" style="padding-left:1.25rem; margin-top:0.35rem;"></ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="print-sheet-container"></div>
+
+  <script>
+    const WORKER_URL = "https://history-essay-proxy.YOUR-SUBDOMAIN.workers.dev";
+    let activeGrade = 9;
+    let allExpanded = false;
+
+    const TOPICS_DATA = [
+      // 9-СЫНЫП (1905–1945 жж.) — 27 ТАҚЫРЫП
+      {
+        id: "g9-1", grade: 9, num: "9.1",
+        title: "ХХ ғасырдың басындағы Қазақстанның әлеуметтік-экономикалық жағдайы және Столыпин реформасы",
+        question: "Столыпиннің аграрлық реформасы қазақ шаруашылығы мен жер қатынастарына қалай әсер етті?",
+        facts: ["1906–1910 жж. Столыпин реформасы", "45 млн десятина жер тартып алынды", "Қоныс аударушылар қоры", "Отырықшылыққа көшу"],
+        pest: {
+          p: "Патша үкіметінің шет аймақтарды отарлау саясатын күшейтіп, аграрлық дағдарысты Қазақстан есебінен шешуі.",
+          e: "1906–1912 жылдары 45 миллион десятинадан астам шұрайлы жердің мемлекет қорына алынуы.",
+          s: "Қазақ халқының үлес салмағының азаюы, көшпелі мал шаруашылығының дағдарысы.",
+          t: "Сібір және Орынбор–Ташкент теміржолдарының салынуы шикізат тасымалын жеделдетті."
+        },
+        quiz: [
+          { q: "Столыпин реформасы жылдары қазақтардан қанша жер тартып алынды?", opts: ["45 млн десятинадан астам", "10 млн десятина", "5 млн десятина"], ans: 0 },
+          { q: "Орынбор–Ташкент теміржолы қай жылдары салынды?", opts: ["1901–1905 жж.", "1914–1916 жж.", "1927–1930 жж."], ans: 0 }
+        ],
+        videoId: ""
+      },
+      {
+        id: "g9-2", grade: 9, num: "9.2",
+        title: "1905–1907 жж. революция кезіндегі қоғамдық-саяси қозғалыс (Қарқаралы петициясы)",
+        question: "Қарқаралы петициясы қазақ халқының қандай негізгі талаптарын білдірді?",
+        facts: ["1905 ж. 25 маусым Қарқаралы петициясы", "Қоянды жәрмеңкесі", "Ә. Бөкейхан, А. Байтұрсынұлы, Ж. Ақбаев", "Успен кенішіндегі ереуіл (1905 ж.)"],
+        pest: {
+          p: "Патша атына жолданған петицияда жергілікті басқару, сот ісі және діни еркіндік талаптарының қойылуы.",
+          e: "Қазақ жерлерін қоныс аударушыларға бөліп беруді тоқтату және жерді қазақ меншігі деп тану талабы.",
+          s: "Успен мыс кенішінде «Орыс-қырғыз одағының» құрылып, жұмысшылардың ереуілге шығуы.",
+          t: "Пошта-телеграф қызметкерлерінің ереуілдері және саяси үнпарақтардың таралуы."
+        },
+        quiz: [
+          { q: "Қарқаралы петициясы қай жәрмеңкеде қабылданды?", opts: ["Қоянды жәрмеңкесінде", "Қарқара жәрмеңкесінде", "Темір жәрмеңкесінде"], ans: 0 },
+          { q: "1905 ж. желтоқсанда ереуіл өткен кеніш?", opts: ["Успен кеніші", "Екібастұз", "Риддер"], ans: 0 }
+        ],
+        videoId: ""
+      },
+      {
+        id: "g9-3", grade: 9, num: "9.3",
+        title: "Мемлекеттік Думадағы қазақ депутаттарының қызметі",
+        question: "Қазақ депутаттары І және ІІ Мемлекеттік Дума мінберін қандай
